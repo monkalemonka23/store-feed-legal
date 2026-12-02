@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var LAUNCH_ISO = '2026-11-30T00:00:00+01:00';
+  var LAUNCH_ISO = '2026-12-10T00:00:00+01:00';
 
   var GOOGLE_FORM_ID  = '1FAIpQLSeskbrcZf3ttK_oM5Q6zuBnhjsnauQIrLC_rvTTS4PV7dqijg';
   var ENTRY_EMAIL     = 'entry.1924395242';
@@ -23,7 +23,7 @@
     var left = target - Date.now();
     if (left <= 0) {
       var box = document.getElementById('countdown');
-      if (box) { box.innerHTML = '<p class="cd-live">Store Feed is live.</p>'; }
+      if (box) { box.innerHTML = '<p class="cd-live">The review is still running. The new date goes up here as soon as Shopify decides.</p>'; }
       return;
     }
     var s = Math.floor(left / 1000);
