@@ -237,6 +237,7 @@ html { scroll-behavior: smooth; }
   background: var(--brand-soft); color: var(--brand-dark);
 }
 .badge--soon { background: #FAECE7; color: #712B13; }
+.badge--live { background: #E1F5EE; color: #085041; }
 
 /* --- nawigacja po sekcjach podstrony --- */
 .pagenav {
