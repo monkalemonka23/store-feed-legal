@@ -46,11 +46,12 @@
   "downloadUrl": "https://apps.shopify.com/store-feed",
   "sameAs": "https://apps.shopify.com/store-feed",
   "datePublished": "2026-12-07",
-  "softwareVersion": "1",
+  "softwareVersion": "1.1.0",
   "inLanguage": "en",
   "description": "A Shopify storefront widget that shows the discount codes and promotions a store is running, then its new blog articles and new products, newest first, on every page. Codes carry their terms and an end date and go into the cart with one tap. Installed through Theme Editor app blocks.",
   "featureList": [
     "Discount codes and running promotions shown automatically on every page, with no banner to rewrite",
+    "Discounts page in the app: find any discount by its full code, see which app created it and how often it was used",
     "Discount codes shown only when they are available to all customers, never codes tied to one shopper",
     "New blog posts and new products in the same feed, newest first",
     "Installs as a Shopify app block - any page, header or footer, no theme code",
@@ -193,7 +194,7 @@
   "@type": "ItemList",
   "name": "Store Feed documentation - sections",
   "itemListOrder": "https://schema.org/ItemListOrderAscending",
-  "numberOfItems": 11,
+  "numberOfItems": 12,
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "1. Plans", "url": "https://growboost.pl/store-feed-new-arrivals/#s1" },
     { "@type": "ListItem", "position": 2, "name": "2. Adding Store Feed to your store", "url": "https://growboost.pl/store-feed-new-arrivals/#s2" },
@@ -205,7 +206,8 @@
     { "@type": "ListItem", "position": 8, "name": "8. Something doesn't look right", "url": "https://growboost.pl/store-feed-new-arrivals/#s8" },
     { "@type": "ListItem", "position": 9, "name": "9. Privacy, speed, accessibility and search engines", "url": "https://growboost.pl/store-feed-new-arrivals/#s9" },
     { "@type": "ListItem", "position": 10, "name": "10. What Store Feed does not do", "url": "https://growboost.pl/store-feed-new-arrivals/#s10" },
-    { "@type": "ListItem", "position": 11, "name": "11. Before you install: common questions", "url": "https://growboost.pl/store-feed-new-arrivals/#s11" }
+    { "@type": "ListItem", "position": 11, "name": "11. Before you install: common questions", "url": "https://growboost.pl/store-feed-new-arrivals/#s11" },
+    { "@type": "ListItem", "position": 12, "name": "13. Discounts page: find any discount", "url": "https://growboost.pl/store-feed-new-arrivals/#s13" }
   ]
 }
 </script>
@@ -753,6 +755,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="#s11-4">Which themes is it tested on?</a></li>
           <li><a href="#s11-5">Which stores use Store Feed? Can I see one?</a></li>
         </ol>
+      </li>
+      <li value="13"><a href="#s13">Discounts page: find any discount</a>
       </li>
     </ol>
     <p class="toc__note">Troubleshooting is section 8, in the <a href="#faq">FAQ</a> below. <a href="#toc-h">Back to the whole page</a>.</p>
@@ -1416,6 +1420,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     means 5 clicks for every 100 views.</li>
   <li><strong>By device</strong>: the same numbers for desktop, tablet and mobile, for the
     last 7, 30 or 90 days.</li>
+  <li><strong>Clicks by entry type</strong>: the same clicks split by what shoppers
+    clicked: products, blog posts and promotions, with each type's share of
+    all clicks. <strong>Promotions</strong> is the total, with promotions with a code and
+    automatic promotions shown under it. Pick <strong>Desktop</strong>, <strong>Mobile</strong> or
+    <strong>Tablet</strong> above the table to see the split for one device. Clicks from
+    before this report was added have no type and show as <strong>Before this
+    report</strong>, so the rows always add up to the clicks above.</li>
   <li><strong>By widget setup</strong>: each copy of the widget on its own. The first
     column shows the title it showed and, under it, whether it started open
     or folded to its title bar, how many entries it showed, on how many days
@@ -1427,7 +1438,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <strong>Widget setup</strong>, <strong>Views</strong>, <strong>Clicks</strong> or <strong>CTR</strong> to sort the table; it
     shows 10 setups per page.</li>
   <li><strong>Export CSV</strong>: next to the period buttons, the day-by-day numbers for the
-    chosen period (views and clicks, also by device); next to <strong>By widget
+    chosen period (views and clicks, also by device and by entry type); next to <strong>By widget
     setup</strong>, all setups of that period. The files open in Excel, Numbers and
     Google Sheets.</li>
   </ul>
@@ -1441,7 +1452,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     as one view, not two. A widget folded to its title bar counts too.</li>
   <li><strong>Every click counts once</strong>, in whichever copy it happens: an entry, a
     collection or product name on a promotion card, or <strong>Use code</strong>.
-    <strong>Copy</strong> is not counted.</li>
+    <strong>Copy</strong> is not counted. A click on a promotion card counts for that
+    promotion's type: with a code or automatic.</li>
   <li>Views, clicks and click rate at the top count the whole store together.
     <strong>By widget setup</strong> counts each copy separately, so a page with two
     copies adds a view to each, and its views can add up to more than the
@@ -1638,10 +1650,48 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   uses Store Feed. The same protection that stops us naming other stores is
   the one that stops others learning about yours.</p>
   <p>What we can show you is our own demo store, where the widget runs with real
-  entries. Write to us (<a href="#contact">12</a>) and we will send you the link.</p>
+  entries: open Store Feed in the Shopify App Store
+  (https://apps.shopify.com/store-feed) and click "View demo store" there.</p>
   <p>Store Feed also never reads anything outside the store it is installed on,
   so it can't see your other stores or anyone else's (<a href="#s1-4">1.4</a>, <a href="#s9-1">9.1</a>).</p>
 
+
+  <h3 id="s13">13. Discounts page: find any discount</h3>
+  <p>All plans. Open <strong>Discounts</strong> in the app menu.</p>
+  <ul>
+  <li><strong>Find code</strong>: type a full code and press Enter (or click <strong>Find code</strong>).
+    Store Feed looks it up in all your discounts, also expired ones and codes
+    inside a discount with many codes, even when the discount's title is
+    different from the code. Shopify's own discount search looks at titles,
+    so a code that another app created under a different title may not show
+    up there.</li>
+  <li><strong>Search as you type</strong>: matches any part of a code or title in active and
+    scheduled discounts and in discounts that ended in the last 90 days.
+    Tick <strong>Include older expired discounts</strong> to search all expired ones.</li>
+  <li><strong>Order</strong>: active first, then scheduled, then expired; newest start date
+    first.</li>
+  <li><strong>Created by</strong>: which app created the code. "Shopify admin" means it was
+    created in Shopify. Some older codes don't show this.</li>
+  <li><strong>Combines with</strong>: which active discounts this discount can combine with,
+    by its combination settings in Shopify. Each name opens that discount in
+    Shopify. A warning shows when two product discounts can stack on the same
+    products.</li>
+  <li><strong>Used</strong>: how many times the discount was used. Shopify updates this
+    number with a delay.</li>
+  <li><strong>For selected customers</strong> or <strong>For customer segments</strong>: the discount is
+    limited to some customers. Store Feed doesn't read which customers.</li>
+  <li><strong>Filters</strong>: status (active, scheduled, expired), type (codes, automatic,
+    from apps) and combining.</li>
+  <li><strong>Edit in Shopify</strong> opens the discount in Shopify. Store Feed only reads
+    your discounts: it never creates, changes or ends them (<a href="#s10">10</a>).</li>
+  <li><strong>Widget</strong> (Starter): whether your widget shows the discount, why, and
+    what you can do. For example, a code for selected customers shows only
+    with the tag "public" (<a href="#s3-3">3.3</a>); a scheduled discount is added on its own
+    about a day and a half before it starts; an expired one is no longer
+    shown. <strong>Hide from widget</strong> and <strong>Show in widget</strong> update the widget right
+    away; a hidden discount shows <strong>Hidden in Store Feed</strong>, whoever on your
+    team hid it. On Free the widget shows products only.</li>
+  </ul>
 
   </section>
 

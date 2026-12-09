@@ -27,8 +27,10 @@ HELP_COPY = os.path.join(ROOT, 'store-feed-new-arrivals', 'store-feed-help.md')
 URL = 'https://growboost.pl/store-feed-new-arrivals/'
 
 # Sekcja 8 (rozwiazywanie problemow) mieszka w #faq, 12 (Contact) w sekcji
-# Contact strony; reszta w #doc.
-DOC_SECS = ['1', '2', '3', '4', '5', '6', '7', '9', '10', '11']
+# Contact strony; reszta w #doc. Nowa sekcja w pomocy wtyczki = dopisac ja
+# tutaj, inaczej wejdzie tylko do danych strukturalnych, a tresci na stronie
+# nie bedzie (tak wypadla sekcja 13 przy wersji 1.1.0).
+DOC_SECS = ['1', '2', '3', '4', '5', '6', '7', '9', '10', '11', '13']
 
 
 def replace_block(text, start, end, new):

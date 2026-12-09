@@ -751,6 +751,13 @@ What the numbers in the app mean:
   means 5 clicks for every 100 views.
 - **By device**: the same numbers for desktop, tablet and mobile, for the
   last 7, 30 or 90 days.
+- **Clicks by entry type**: the same clicks split by what shoppers
+  clicked: products, blog posts and promotions, with each type's share of
+  all clicks. **Promotions** is the total, with promotions with a code and
+  automatic promotions shown under it. Pick **Desktop**, **Mobile** or
+  **Tablet** above the table to see the split for one device. Clicks from
+  before this report was added have no type and show as **Before this
+  report**, so the rows always add up to the clicks above.
 - **By widget setup**: each copy of the widget on its own. The first
   column shows the title it showed and, under it, whether it started open
   or folded to its title bar, how many entries it showed, on how many days
@@ -762,7 +769,7 @@ What the numbers in the app mean:
   **Widget setup**, **Views**, **Clicks** or **CTR** to sort the table; it
   shows 10 setups per page.
 - **Export CSV**: next to the period buttons, the day-by-day numbers for the
-  chosen period (views and clicks, also by device); next to **By widget
+  chosen period (views and clicks, also by device and by entry type); next to **By widget
   setup**, all setups of that period. The files open in Excel, Numbers and
   Google Sheets.
 
@@ -776,7 +783,8 @@ How they are counted:
   as one view, not two. A widget folded to its title bar counts too.
 - **Every click counts once**, in whichever copy it happens: an entry, a
   collection or product name on a promotion card, or **Use code**.
-  **Copy** is not counted.
+  **Copy** is not counted. A click on a promotion card counts for that
+  promotion's type: with a code or automatic.
 - Views, clicks and click rate at the top count the whole store together.
   **By widget setup** counts each copy separately, so a page with two
   copies adds a view to each, and its views can add up to more than the
@@ -1069,7 +1077,8 @@ uses Store Feed. The same protection that stops us naming other stores is
 the one that stops others learning about yours.
 
 What we can show you is our own demo store, where the widget runs with real
-entries. Write to us (12) and we will send you the link.
+entries: open Store Feed in the Shopify App Store
+(https://apps.shopify.com/store-feed) and click "View demo store" there.
 
 Store Feed also never reads anything outside the store it is installed on,
 so it can't see your other stores or anyone else's (1.4, 9.1).
@@ -1083,3 +1092,40 @@ Mention the section number from this guide if it relates to your question.
 
 Store Feed is made by Miskier Monika Szatyłowicz (GrowBoost), Hugo
 Kołłątaja 19 m 9, 15-774 Białystok, Poland, VAT ID PL5422882692.
+
+## 13. Discounts page: find any discount
+
+All plans. Open **Discounts** in the app menu.
+
+- **Find code**: type a full code and press Enter (or click **Find code**).
+  Store Feed looks it up in all your discounts, also expired ones and codes
+  inside a discount with many codes, even when the discount's title is
+  different from the code. Shopify's own discount search looks at titles,
+  so a code that another app created under a different title may not show
+  up there.
+- **Search as you type**: matches any part of a code or title in active and
+  scheduled discounts and in discounts that ended in the last 90 days.
+  Tick **Include older expired discounts** to search all expired ones.
+- **Order**: active first, then scheduled, then expired; newest start date
+  first.
+- **Created by**: which app created the code. "Shopify admin" means it was
+  created in Shopify. Some older codes don't show this.
+- **Combines with**: which active discounts this discount can combine with,
+  by its combination settings in Shopify. Each name opens that discount in
+  Shopify. A warning shows when two product discounts can stack on the same
+  products.
+- **Used**: how many times the discount was used. Shopify updates this
+  number with a delay.
+- **For selected customers** or **For customer segments**: the discount is
+  limited to some customers. Store Feed doesn't read which customers.
+- **Filters**: status (active, scheduled, expired), type (codes, automatic,
+  from apps) and combining.
+- **Edit in Shopify** opens the discount in Shopify. Store Feed only reads
+  your discounts: it never creates, changes or ends them (10).
+- **Widget** (Starter): whether your widget shows the discount, why, and
+  what you can do. For example, a code for selected customers shows only
+  with the tag "public" (3.3); a scheduled discount is added on its own
+  about a day and a half before it starts; an expired one is no longer
+  shown. **Hide from widget** and **Show in widget** update the widget right
+  away; a hidden discount shows **Hidden in Store Feed**, whoever on your
+  team hid it. On Free the widget shows products only.
