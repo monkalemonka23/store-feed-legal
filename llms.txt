@@ -11,6 +11,9 @@ the sections addressable by fragment (#video, #doc, #faq, #changelog).
 
 ## Store Feed: New Arrivals
 
+For Shopify stores that publish something most weeks - a product, a post,
+a discount - and want it announced on every page without editing the theme.
+
 Shows the discount codes and promotions a store is running, then its new blog
 articles and its new products, newest first, in one widget on any page of a
 Shopify storefront, in the header or in the footer. A discount code carries its
