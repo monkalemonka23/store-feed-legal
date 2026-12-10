@@ -26,7 +26,7 @@
 <link rel="icon" href="/favicon.ico?v=20261112" sizes="any">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64-v2.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon-v2.png">
-<link rel="stylesheet" href="/assets/site.css?v=20261209">
+<link rel="stylesheet" href="/assets/site.css?v=20261210">
 <link rel="stylesheet" href="/assets/consent.css?v=20261112">
 <script src="/assets/consent.js?v=20261112"></script>
 <script src="/assets/gallery.js?v=20261112" defer></script>
@@ -233,7 +233,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <h1>Store Feed: your discount codes and promotions <em>on every page</em></h1>
   <p class="lead">Store Feed shows shoppers the discount codes they can use and the promotions running right now, then your new blog posts and your new products - one widget, every page, updated by itself every day. A code goes into the cart with one tap, and you never rewrite a banner when a promotion starts or ends.</p>
 
-  <p><strong>Who it is for.</strong> Shopify stores that publish something most weeks - a product, a post, a discount - and want it announced on every page without anyone touching the theme. If a promotion means editing a banner by hand, and taking it down by hand when it ends, this does that job instead. Works on any Online Store 2.0 theme.</p>
+  <p><strong>Who it is for.</strong> Shopify stores on any Online Store 2.0 theme, in three situations:</p>
+
+  <ul class="grid">
+    <li class="card">
+      <p class="card__h"><span>You publish most weeks</span></p>
+      <p>A product, a post, a discount. Store Feed announces each one on every page the day it appears, and drops it when it stops being current.</p>
+    </li>
+    <li class="card">
+      <p class="card__h"><span>Traffic lands on a few pages</span></p>
+      <p>Ads and search bring people to one product or one collection. The feed shows them the rest of the store from that page: a new section, the lines you want to move, the deal they would never have found.</p>
+    </li>
+    <li class="card">
+      <p class="card__h"><span>You would rather not edit banners</span></p>
+      <p>No banner to write when a promotion starts, none to take down when it ends, no theme code either way. The routine runs itself and your time goes elsewhere.</p>
+    </li>
+  </ul>
 
   <div class="app">
     <svg class="app__icon" viewBox="0 0 48 48" width="56" height="56" role="img" focusable="false"><title>Store Feed app icon</title><defs><linearGradient id="sfg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A82ED"/><stop offset="1" stop-color="#746CC6"/></linearGradient></defs><rect width="48" height="48" rx="3.24" fill="#7F77DD"/><circle cx="24" cy="24.72" r="19.92" fill="#fff"/><rect x="9.72" y="10.76" width="28.56" height="7.36" rx="3.68" fill="url(#sfg)"/><rect x="9.72" y="21.04" width="28.56" height="7.4" rx="3.7" fill="url(#sfg)"/><rect x="9.72" y="31.24" width="28.56" height="7.4" rx="3.7" fill="url(#sfg)"/></svg>
@@ -255,7 +270,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
   <section id="quick" aria-labelledby="quick-h">
-  <h2 id="quick-h">Quick answers</h2>
+  <h2 class="sep-top" id="quick-h">Quick answers</h2>
   <p class="sub">The four questions merchants ask before they install. The other eighteen, and troubleshooting, are in the <a href="#faq">FAQ</a> below.</p>
 
   <ul class="grid">
@@ -276,11 +291,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p>No customer scopes, no per-visitor tracking, no cookies set by the widget. Views and clicks are daily totals per device type. <a href="#q2">Full answer</a>.</p>
     </li>
   </ul>
+
+  <p class="toc__note"><a href="#faq">All 22 questions in the FAQ</a> · <a href="#doc">Documentation</a> · <a href="#toc-h">Everything on this page</a></p>
   </section>
 
 
   <section id="video" aria-labelledby="video-h">
-  <h2 id="video-h">Video</h2>
+  <h2 class="sep-top" id="video-h">Video</h2>
   <p class="sub">About a minute: what Store Feed puts on your storefront, and why it earns the place.</p>
 
   <div class="bleed">
@@ -350,7 +367,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section id="overview" aria-labelledby="overview-h">
 
-  <h2 id="overview-h">Why it works</h2>
+  <h2 class="sep-top" id="overview-h">Why it works</h2>
   <p class="sub">An announcement bar carries one message to everyone, and somebody has to rewrite it. A feed carries every code and every change, by itself - and that is what keeps people browsing.</p>
 
   <ul class="grid">
@@ -396,7 +413,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </li>
   </ul>
 
-  <h2>How it works</h2>
+  <h2 class="sep-top">How it works</h2>
   <p class="sub">Three steps, no theme code.</p>
 
   <ul class="grid">
@@ -414,7 +431,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </li>
   </ul>
 
-  <h2 id="measured">Measured on a real store</h2>
+  <h2 class="sep-top" id="measured">Measured on a real store</h2>
   <p class="sub">Two things merchants are right to worry about with any storefront app: does it slow the page down, and does it make the page jump. Here is what the measurements say.</p>
 
   <ul class="facts">
@@ -438,10 +455,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <p class="facts__note">Measured on a live test store with Shopify's Horizon theme, November 2026, with 24 entries in the feed. The widget is also built against WCAG 2.1 AA - what that covers, and the one limit that depends on your theme, is written out in our <a href="/privacy-policy/#p11">accessibility statement</a>.</p>
 
-  <h2>Built without touching customer data</h2>
+  <h2 class="sep-top">Built without touching customer data</h2>
   <p>Store Feed reads your products, blog articles, discounts and discount rollouts, plus which of your theme's sections carry the widget. It requests no customer scopes and stores no personal data about your visitors: views and clicks are kept as daily totals per device type, and your visitors' IP addresses are never stored. Dismissing the widget is remembered in the visitor's browser session, not on our servers. Full detail in the <a href="/privacy-policy/">privacy policy</a>.</p>
 
-  <h2>Pricing</h2>
+  <h2 class="sep-top">Pricing</h2>
   <p class="sub">Start free. Try Starter for 14 days without paying, monthly or yearly, and keep it only if the feed earns it.</p>
 
   <ul class="plans">
@@ -477,7 +494,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
   <section id="tutorial" aria-labelledby="tutorial-h">
-  <h2 id="tutorial-h">Tutorial</h2>
+  <h2 class="sep-top" id="tutorial-h">Tutorial</h2>
   <p class="sub">The whole path on a store that does not have the app yet: installing it, adding the widget to the header, going through the settings on the Free plan and then on Starter, and checking the result on the storefront and on a phone.</p>
   <p><a class="cta__btn" href="https://youtu.be/nH7QiViwzZo" target="_blank" rel="noopener">Watch the tutorial on YouTube</a></p>
   <p class="video__note">The tutorial is not embedded here - the link opens it on YouTube in a new tab. The written version of the same steps is the <a href="#doc">documentation</a> below, section by section.</p>
@@ -485,7 +502,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
   <section id="screens" aria-labelledby="screens-h">
-  <h2 id="screens-h">Screenshots</h2>
+  <h2 class="sep-top" id="screens-h">Screenshots</h2>
   <p class="sub">Twelve pictures of the app and of the widget on real storefronts, in three parts: what your customers see, how you set it up, and what the numbers look like afterwards. Every picture opens full size on click, and each one points to the part of the documentation that explains it.</p>
 
   <h3 class="shots__h shots__h--first" id="screens-store">What shoppers see</h3>
@@ -859,6 +876,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   chat, can't tell you which of your other stores have it. To check a store,
   open its admin and go to <strong>Settings &gt; Apps and sales channels</strong> (<a href="#s1-3">1.3</a>).</p>
 
+  <p class="toc__note"><a href="#doctoc-h">Back to documentation contents</a></p>
 
   <h3 id="s2">2. Adding Store Feed to your store</h3>
   <h4 id="s2-1">2.1 The quick way</h4>
@@ -954,6 +972,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   every page. More copies on the same page show the same entries again and
   make the page slower to load.</p>
 
+  <p class="toc__note"><a href="#doctoc-h">Back to documentation contents</a></p>
 
   <h3 id="s3">3. What appears in the feed</h3>
   <h4 id="s3-1">3.1 Products</h4>
@@ -1238,6 +1257,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <p>You do not need to refresh anything: the widget updates on its own when a
   rollout starts, changes or finishes.</p>
 
+  <p class="toc__note"><a href="#doctoc-h">Back to documentation contents</a></p>
 
   <h3 id="s4">4. Appearance: look and feel</h3>
   <h4 id="s4-1">4.1 Widget title</h4>
@@ -1361,6 +1381,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <li><strong>Corners:</strong> set in <strong>Corner style</strong> (<a href="#s4-4">4.4</a>).</li>
   </ul>
 
+  <p class="toc__note"><a href="#doctoc-h">Back to documentation contents</a></p>
 
   <h3 id="s5">5. Colors and background</h3>
   <h4 id="s5-1">5.1 Where the colors come from</h4>
@@ -1384,6 +1405,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <p>If the whole page has a gradient or image background, the widget stays
   see-through so the background shows behind it.</p>
 
+  <p class="toc__note"><a href="#doctoc-h">Back to documentation contents</a></p>
 
   <h3 id="s6">6. Updates and changes</h3>
   <h4 id="s6-1">6.1 Automatic update</h4>
@@ -1433,6 +1455,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   180 days; when you return to Starter, the app shows them again (the last 90
   days, <a href="#s7">7</a>).</p>
 
+  <p class="toc__note"><a href="#doctoc-h">Back to documentation contents</a></p>
 
   <h3 id="s7">7. Analytics: Statistics (Starter)</h3>
   <p>Starter only.</p>
@@ -1500,6 +1523,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   change it back to <code>/apps/store-feed</code>. The widget sends its counts to that
   address.</p>
 
+  <p class="toc__note"><a href="#doctoc-h">Back to documentation contents</a></p>
 
   <h3 id="s9">9. Privacy, speed, accessibility and search engines</h3>
   <h4 id="s9-1">9.1 What the app reads and stores</h4>
@@ -1574,6 +1598,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   that search engines can follow. It also adds a short list of the entries in
   structured data (schema.org ItemList).</p>
 
+  <p class="toc__note"><a href="#doctoc-h">Back to documentation contents</a></p>
 
   <h3 id="s10">10. What Store Feed does not do</h3>
   <ul>
@@ -1609,6 +1634,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <li>Its statistics count views and clicks only, not orders or revenue (<a href="#s7">7</a>).</li>
   </ul>
 
+  <p class="toc__note"><a href="#doctoc-h">Back to documentation contents</a></p>
 
   <h3 id="s11">11. Before you install: common questions</h3>
   <h4 id="s11-1">11.1 A large store with heavy traffic</h4>
@@ -1682,6 +1708,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <p>Store Feed also never reads anything outside the store it is installed on,
   so it can't see your other stores or anyone else's (<a href="#s1-4">1.4</a>, <a href="#s9-1">9.1</a>).</p>
 
+  <p class="toc__note"><a href="#doctoc-h">Back to documentation contents</a></p>
 
   <h3 id="s13">13. Discounts page: find any discount</h3>
   <p>All plans. Open <strong>Discounts</strong> in the app menu.</p>
@@ -1719,6 +1746,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     away; a hidden discount shows <strong>Hidden in Store Feed</strong>, whoever on your
     team hid it. On Free the widget shows products only.</li>
   </ul>
+  <p class="toc__note"><a href="#doctoc-h">Back to documentation contents</a></p>
 
   </section>
 
@@ -1931,7 +1959,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
 
   <section id="changelog" aria-labelledby="changelog-h">
-  <h2 id="changelog-h">Change log</h2>
+  <h2 class="sep-top" id="changelog-h">Change log</h2>
   <p class="sub">Store Feed went live in the Shopify App Store on 7 December 2026. This section lists every released version, newest first, so you can see what changed before anything changes on your store.</p>
 
   <h3 class="shots__h shots__h--first">1.1.0 - 9 December 2026</h3>
@@ -1953,7 +1981,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a class="cta__btn" href="https://apps.shopify.com/store-feed" target="_blank" rel="noopener">Install it on your store</a>
   </div>
 
-  <h2 id="contact">Contact</h2>
+  <h2 class="sep-top" id="contact">Contact</h2>
   <p>Questions, bug reports, feature requests: <a class="mail" data-u="fhccbeg" data-d="tebjobbfg.cy">support (at) growboost.pl</a> - we reply within 24 hours on business days. If your question is about a documentation section, mention its number (for example 6.2).</p>
 
   <p class="meta">

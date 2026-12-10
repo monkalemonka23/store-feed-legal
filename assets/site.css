@@ -505,6 +505,8 @@ a.shot__btn { cursor: pointer; }
    Ikonka siedzi W naglowku, w jednej linii z tekstem. Osobny wiersz nad
    tytulem wygladal jak zgubiony element (operatorka, 2026-10-01). */
 .card__h { display: flex; align-items: flex-start; gap: 9px; }
+/* tytul karty bez naglowka: karty "dla kogo" stoja nad pierwszym h2 */
+.card p.card__h { font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 7px; }
 .card__icon { flex: none; margin-top: 1px; }
 
 /* --- cennik: rata roczna i okres probny --- */
@@ -615,6 +617,12 @@ a.shot__btn { cursor: pointer; }
   border-top: 2px solid var(--line);
 }
 .sechead h2 { margin: 0; }
+
+/* --- separatory sekcji na stronie projektu (2026-12-10) --- */
+.sep-top, #doc, #faq {
+  border-top: 2px solid var(--line); padding-top: 30px; margin-top: 72px;
+}
+@media (max-width: 560px) { .sep-top, #doc, #faq { margin-top: 52px; padding-top: 24px; } }
 .sechead .soon { margin: 0; }
 .soon--review { background: var(--brand-soft); color: var(--brand-dark); }
 

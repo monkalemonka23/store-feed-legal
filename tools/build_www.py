@@ -57,7 +57,9 @@ def main(help_path):
     raw = open(help_path, encoding='utf-8').read()
     secs = B.split_sections(raw)
 
-    doc_body = '\n\n'.join(B.indent(B.convert(secs[k])) for k in DOC_SECS)
+    back = ('\n  <p class="toc__note"><a href="#doctoc-h">Back to documentation'
+            ' contents</a></p>')
+    doc_body = '\n\n'.join(B.indent(B.convert(secs[k])) + back for k in DOC_SECS)
     faq8 = B.indent(B.convert(secs['8'])).replace('>8. FAQ: Something', '>8. Something')
     doc_toc = B.toc(secs, DOC_SECS)
 
