@@ -79,6 +79,11 @@ def convert(md_text):
     h = re.sub(r'<h([234])>(' + REF + r')\.? ([^<]*)</h\1>', head, h)
     h = re.sub(r'<table>.*?</table>', fix_table, h, flags=re.S)
     h = h.replace('<hr />', '').replace('<hr>', '')
+    # Goly adres w tresci pomocy (np. link do strony w App Store) ma byc
+    # klikalny na stronie; w samej pomocy zostaje zwyklym tekstem.
+    h = re.sub(r'(?<!["=>])(https://[^\s<)"]+)',
+               lambda m: '<a href="%s" target="_blank" rel="noopener">%s</a>'
+                         % (m.group(1), m.group(1)), h)
     h = re.sub(r'<p>(Tip: .*?)</p>',
                lambda m: '<div class="note">\n    <p>' + m.group(1) + '</p>\n  </div>',
                h, flags=re.S)

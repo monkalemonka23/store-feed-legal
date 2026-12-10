@@ -26,7 +26,7 @@
 <link rel="icon" href="/favicon.ico?v=20261112" sizes="any">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64-v2.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon-v2.png">
-<link rel="stylesheet" href="/assets/site.css?v=20261209">
+<link rel="stylesheet" href="/assets/site.css?v=20261210">
 <link rel="stylesheet" href="/assets/consent.css?v=20261112">
 <script src="/assets/consent.js?v=20261112"></script>
 <script src="/assets/gallery.js?v=20261112" defer></script>
@@ -126,6 +126,8 @@
       "acceptedAnswer": { "@type": "Answer", "text": "Yes. Add in the app opens the theme editor with Store Feed already in place, showing your own products in your own theme, and nothing changes on your store until you click Save. After Save the widget is on your store, and the entries it shows arrive with the next feed update: click Refresh now to send them straight away, or wait for the nightly one (2.1, 6.1, 6.2)." } },
     { "@type": "Question", "name": "Where on my store should I put the widget?",
       "acceptedAnswer": { "@type": "Answer", "text": "The header is the best place - the widget then appears on every page, near the top, where shoppers look first. Page by page: Home page: the header, or its own section near the top, so new visitors see the store is active. Product pages: the header, or a section below the product details - best of all in the column with Add to cart, under the button, which is where Add in the app puts it. A promotion that covers the product is marked Viewing (3.5). Collection pages: a section above or below the product grid. Blog posts: a section below the article - a short way from reading to shopping. Pages from a page builder app: landing pages built outside the theme editor are still part of your theme, so a widget in the header or footer shows on them too. Checkout: not possible, Shopify doesn't allow app blocks there. A code added with Use code is already in the cart when the shopper gets to checkout (3.3.3). Full guidance: 2.3." } },
+    { "@type": "Question", "name": "How is this different from a popup?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A popup covers what the shopper came to see and has to be dismissed before they can go on. The feed sits inside the page, in a section you choose, so nobody has to close anything to keep reading: no overlay, no email gate, no timer. A shopper can fold it to its title bar or close it for that visit, and the choice is remembered while they browse. Each promotion card carries its own terms and end date, so a shopper can check a deal instead of being pushed into it (4.5, 4.6, 3.3.2)." } },
     { "@type": "Question", "name": "Will it match my theme?",
       "acceptedAnswer": { "@type": "Answer", "text": "Yes, with no settings to fill in. The widget takes its fonts from your theme's headings, product card titles and text, its colors from the section it sits in, and its width and spacing from your theme's content area. The widget title is always a little larger than the entry titles (4.9, 5.1)." } },
     { "@type": "Question", "name": "What should I call the widget, and what can I put in the footer?",
@@ -233,6 +235,34 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <h1>Store Feed: your discount codes and promotions <em>on every page</em></h1>
   <p class="lead">Store Feed shows shoppers the discount codes they can use and the promotions running right now, then your new blog posts and your new products - one widget, every page, updated by itself every day. A code goes into the cart with one tap, and you never rewrite a banner when a promotion starts or ends.</p>
 
+  <p><strong>Who it is for.</strong> Shopify stores on any Online Store 2.0 theme, in three situations:</p>
+
+  <ul class="grid">
+    <li class="card">
+      <p class="card__h"><span>You publish most weeks</span></p>
+      <p>A product, a post, a discount. Store Feed announces each one on every page the day it appears, and drops it when it stops being current.</p>
+    </li>
+    <li class="card">
+      <p class="card__h"><span>Traffic lands on a few pages</span></p>
+      <p>Ads and search bring people to one product or one collection. The feed shows them the rest of the store from that page: a new section, the lines you want to move, the deal they would never have found.</p>
+    </li>
+    <li class="card">
+      <p class="card__h"><span>You would rather not edit banners</span></p>
+      <p>No banner to write when a promotion starts, none to take down when it ends, no theme code either way. The routine runs itself and your time goes elsewhere.</p>
+    </li>
+  </ul>
+
+  <div class="bleed">
+    <figure class="shot reveal">
+      <picture>
+        <source type="image/webp" srcset="/assets/shots/feed-landing-pages-720.webp 720w, /assets/shots/feed-landing-pages-1440.webp 1440w" sizes="(max-width: 1080px) 100vw, 1080px">
+        <img src="/assets/shots/feed-landing-pages-1200.jpg" width="1440" height="810" loading="lazy" decoding="async"
+             alt="A Store Feed slide headed "Users land on a few pages": the widget open on a store page listing a new product, a Buy 3 Get 1 Free promotion and a ten percent code, and the same widget on a product page for an advent calendar, where it offers entries from other parts of the store.">
+      </picture>
+      <figcaption><b>Whichever page they land on, they see the rest of the store.</b> The same feed runs on the home page, on a collection and on a product page, so a visitor who arrived from an ad or from search finds the new section, the promotion and the post without going looking for them.</figcaption>
+    </figure>
+  </div>
+
   <div class="app">
     <svg class="app__icon" viewBox="0 0 48 48" width="56" height="56" role="img" focusable="false"><title>Store Feed app icon</title><defs><linearGradient id="sfg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A82ED"/><stop offset="1" stop-color="#746CC6"/></linearGradient></defs><rect width="48" height="48" rx="3.24" fill="#7F77DD"/><circle cx="24" cy="24.72" r="19.92" fill="#fff"/><rect x="9.72" y="10.76" width="28.56" height="7.36" rx="3.68" fill="url(#sfg)"/><rect x="9.72" y="21.04" width="28.56" height="7.4" rx="3.7" fill="url(#sfg)"/><rect x="9.72" y="31.24" width="28.56" height="7.4" rx="3.7" fill="url(#sfg)"/></svg>
     <div>
@@ -252,8 +282,35 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
 
 
+  <section id="quick" aria-labelledby="quick-h">
+  <h2 class="sep-top" id="quick-h">Quick answers</h2>
+  <p class="sub">The four questions merchants ask before they install. The rest, and troubleshooting, are in the <a href="#faq">FAQ</a> below.</p>
+
+  <ul class="grid">
+    <li class="card">
+      <h3 class="card__h"><span>Do I need to edit my theme code?</span></h3>
+      <p>No. It installs as a Shopify app block, so you place it in the Theme Editor and drag it where you want it. <a href="#q1">Full answer</a>.</p>
+    </li>
+    <li class="card">
+      <h3 class="card__h"><span>Will it match my theme?</span></h3>
+      <p>It takes the background, text color and font of the section it sits in, so it reads as part of the page, not as a box dropped on it. <a href="#q13">Full answer</a>.</p>
+    </li>
+    <li class="card">
+      <h3 class="card__h"><span>Will it slow my store down?</span></h3>
+      <p>The widget travels inside the page and asks for nothing after the page loads. The numbers are in <a href="#measured">Measured on a real store</a>. <a href="#q4">Full answer</a>.</p>
+    </li>
+    <li class="card">
+      <h3 class="card__h"><span>Does it collect data about my customers?</span></h3>
+      <p>No customer scopes, no per-visitor tracking, no cookies set by the widget. Views and clicks are daily totals per device type. <a href="#q2">Full answer</a>.</p>
+    </li>
+  </ul>
+
+  <p class="toc__note"><a href="#faq">Every question in the FAQ</a> · <a href="#doc">Documentation</a> · <a href="#toc-h">Everything on this page</a></p>
+  </section>
+
+
   <section id="video" aria-labelledby="video-h">
-  <h2 id="video-h">Video</h2>
+  <h2 class="sep-top" id="video-h">Video</h2>
   <p class="sub">About a minute: what Store Feed puts on your storefront, and why it earns the place.</p>
 
   <div class="bleed">
@@ -323,8 +380,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section id="overview" aria-labelledby="overview-h">
 
-  <h2 id="overview-h">Why it works</h2>
+  <h2 class="sep-top" id="overview-h">Why it works</h2>
   <p class="sub">An announcement bar carries one message to everyone, and somebody has to rewrite it. A feed carries every code and every change, by itself - and that is what keeps people browsing.</p>
+
+  <div class="bleed">
+    <figure class="shot reveal">
+      <picture>
+        <source type="image/webp" srcset="/assets/shots/feed-code-before-cart-720.webp 720w, /assets/shots/feed-code-before-cart-1440.webp 1440w" sizes="(max-width: 1080px) 100vw, 1080px">
+        <img src="/assets/shots/feed-code-before-cart-1200.jpg" width="1440" height="810" loading="lazy" decoding="async"
+             alt="A Store Feed slide headed "Exposure details that make a difference": the theme editor on the left, and a cart page where the widget shows a ten percent Welcome Savings code with its terms, a Use code button and a Copy button, next to the store's own one-line text about the same code.">
+      </picture>
+      <figcaption><b>The code and its terms, where the shopper already is.</b> A line of text saying a code exists leaves the shopper to work out whether it applies. The card carries the amount, the minimum order, the limits and the end date, and puts the code into the cart with one tap.</figcaption>
+    </figure>
+  </div>
 
   <ul class="grid">
     <li class="card">
@@ -335,7 +403,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </svg>
         <span>Your codes, where people look</span>
       </h3>
-      <p>Every discount code and promotion you are running shows on every page, with its terms and its end date, and a button that drops the code into the cart. It appears when the discount starts and goes when it ends, so there is no banner to rewrite. Only codes every shopper can use are listed, never a code tied to one customer.</p>
+      <p>Every discount code and promotion you are running shows on every page, with its terms and its end date, and a button that drops the code into the cart. It appears when the discount starts and goes when it ends, so there is no banner to rewrite. Shoppers meet the code while they are still choosing, not only once they reach the cart. Only codes every shopper can use are listed, never a code tied to one customer.</p>
     </li>
     <li class="card">
       <h3 class="card__h">
@@ -369,7 +437,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </li>
   </ul>
 
-  <h2>How it works</h2>
+  <h2 class="sep-top">How it works</h2>
   <p class="sub">Three steps, no theme code.</p>
 
   <ul class="grid">
@@ -387,7 +455,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </li>
   </ul>
 
-  <h2 id="measured">Measured on a real store</h2>
+  <div class="bleed">
+    <figure class="shot reveal">
+      <picture>
+        <source type="image/webp" srcset="/assets/shots/feed-vs-banner-720.webp 720w, /assets/shots/feed-vs-banner-1440.webp 1440w" sizes="(max-width: 1080px) 100vw, 1080px">
+        <img src="/assets/shots/feed-vs-banner-1200.jpg" width="1440" height="810" loading="lazy" decoding="async"
+             alt="A Store Feed slide headed "Faster and error-proof than editing banners": the same product page twice, once with a hand-made Buy 3 Get 1 Free banner image and once with the widget showing the same promotion, its conditions and its end date.">
+      </picture>
+      <figcaption><b>The promotion you already created, written out for you.</b> A banner has to be designed, uploaded, dated by hand and taken down by hand - and the one on the left shows what that costs: the picture says the offer ends on 24 December, the line under it says the 23rd. The feed reads the discount from Shopify, keeps its terms and its end date in step with it, and stops showing it when it ends.</figcaption>
+    </figure>
+  </div>
+
+  <h2 class="sep-top" id="measured">Measured on a real store</h2>
   <p class="sub">Two things merchants are right to worry about with any storefront app: does it slow the page down, and does it make the page jump. Here is what the measurements say.</p>
 
   <ul class="facts">
@@ -411,10 +490,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <p class="facts__note">Measured on a live test store with Shopify's Horizon theme, November 2026, with 24 entries in the feed. The widget is also built against WCAG 2.1 AA - what that covers, and the one limit that depends on your theme, is written out in our <a href="/privacy-policy/#p11">accessibility statement</a>.</p>
 
-  <h2>Built without touching customer data</h2>
+  <h2 class="sep-top">Built without touching customer data</h2>
   <p>Store Feed reads your products, blog articles, discounts and discount rollouts, plus which of your theme's sections carry the widget. It requests no customer scopes and stores no personal data about your visitors: views and clicks are kept as daily totals per device type, and your visitors' IP addresses are never stored. Dismissing the widget is remembered in the visitor's browser session, not on our servers. Full detail in the <a href="/privacy-policy/">privacy policy</a>.</p>
 
-  <h2>Pricing</h2>
+  <h2 class="sep-top">Pricing</h2>
   <p class="sub">Start free. Try Starter for 14 days without paying, monthly or yearly, and keep it only if the feed earns it.</p>
 
   <ul class="plans">
@@ -450,7 +529,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
   <section id="tutorial" aria-labelledby="tutorial-h">
-  <h2 id="tutorial-h">Tutorial</h2>
+  <h2 class="sep-top" id="tutorial-h">Tutorial</h2>
   <p class="sub">The whole path on a store that does not have the app yet: installing it, adding the widget to the header, going through the settings on the Free plan and then on Starter, and checking the result on the storefront and on a phone.</p>
   <p><a class="cta__btn" href="https://youtu.be/nH7QiViwzZo" target="_blank" rel="noopener">Watch the tutorial on YouTube</a></p>
   <p class="video__note">The tutorial is not embedded here - the link opens it on YouTube in a new tab. The written version of the same steps is the <a href="#doc">documentation</a> below, section by section.</p>
@@ -458,8 +537,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
   <section id="screens" aria-labelledby="screens-h">
-  <h2 id="screens-h">Screenshots</h2>
+  <h2 class="sep-top" id="screens-h">Screenshots</h2>
   <p class="sub">Twelve pictures of the app and of the widget on real storefronts, in three parts: what your customers see, how you set it up, and what the numbers look like afterwards. Every picture opens full size on click, and each one points to the part of the documentation that explains it.</p>
+
+  <div class="bleed">
+    <figure class="shot reveal">
+      <picture>
+        <source type="image/webp" srcset="/assets/shots/feed-themes-720.webp 720w, /assets/shots/feed-themes-1440.webp 1440w" sizes="(max-width: 1080px) 100vw, 1080px">
+        <img src="/assets/shots/feed-themes-1200.jpg" width="1440" height="810" loading="lazy" decoding="async"
+             alt="A Store Feed slide headed "Adapts to your store theme": the same widget shown four times - on a deep red section, on a cream one, on a dark one and on a white one - with the same entries and different colors each time.">
+      </picture>
+      <figcaption><b>One widget, four themes.</b> The colors, the font and the spacing come from the section the widget sits in, so it reads as part of the page on a dark theme and on a light one alike.</figcaption>
+    </figure>
+  </div>
 
   <h3 class="shots__h shots__h--first" id="screens-store">What shoppers see</h3>
   <p class="sub">The widget on live storefronts: both plans, light and dark themes, open and folded, wide and narrow.</p>
@@ -832,6 +922,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   chat, can't tell you which of your other stores have it. To check a store,
   open its admin and go to <strong>Settings &gt; Apps and sales channels</strong> (<a href="#s1-3">1.3</a>).</p>
 
+  <p class="toc__note"><a href="#doctoc-h">Back to documentation contents</a></p>
 
   <h3 id="s2">2. Adding Store Feed to your store</h3>
   <h4 id="s2-1">2.1 The quick way</h4>
@@ -927,6 +1018,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   every page. More copies on the same page show the same entries again and
   make the page slower to load.</p>
 
+  <p class="toc__note"><a href="#doctoc-h">Back to documentation contents</a></p>
 
   <h3 id="s3">3. What appears in the feed</h3>
   <h4 id="s3-1">3.1 Products</h4>
@@ -1211,6 +1303,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <p>You do not need to refresh anything: the widget updates on its own when a
   rollout starts, changes or finishes.</p>
 
+  <p class="toc__note"><a href="#doctoc-h">Back to documentation contents</a></p>
 
   <h3 id="s4">4. Appearance: look and feel</h3>
   <h4 id="s4-1">4.1 Widget title</h4>
@@ -1334,6 +1427,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <li><strong>Corners:</strong> set in <strong>Corner style</strong> (<a href="#s4-4">4.4</a>).</li>
   </ul>
 
+  <p class="toc__note"><a href="#doctoc-h">Back to documentation contents</a></p>
 
   <h3 id="s5">5. Colors and background</h3>
   <h4 id="s5-1">5.1 Where the colors come from</h4>
@@ -1357,6 +1451,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <p>If the whole page has a gradient or image background, the widget stays
   see-through so the background shows behind it.</p>
 
+  <p class="toc__note"><a href="#doctoc-h">Back to documentation contents</a></p>
 
   <h3 id="s6">6. Updates and changes</h3>
   <h4 id="s6-1">6.1 Automatic update</h4>
@@ -1406,6 +1501,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   180 days; when you return to Starter, the app shows them again (the last 90
   days, <a href="#s7">7</a>).</p>
 
+  <p class="toc__note"><a href="#doctoc-h">Back to documentation contents</a></p>
 
   <h3 id="s7">7. Analytics: Statistics (Starter)</h3>
   <p>Starter only.</p>
@@ -1473,6 +1569,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   change it back to <code>/apps/store-feed</code>. The widget sends its counts to that
   address.</p>
 
+  <p class="toc__note"><a href="#doctoc-h">Back to documentation contents</a></p>
 
   <h3 id="s9">9. Privacy, speed, accessibility and search engines</h3>
   <h4 id="s9-1">9.1 What the app reads and stores</h4>
@@ -1547,6 +1644,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   that search engines can follow. It also adds a short list of the entries in
   structured data (schema.org ItemList).</p>
 
+  <p class="toc__note"><a href="#doctoc-h">Back to documentation contents</a></p>
 
   <h3 id="s10">10. What Store Feed does not do</h3>
   <ul>
@@ -1582,6 +1680,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <li>Its statistics count views and clicks only, not orders or revenue (<a href="#s7">7</a>).</li>
   </ul>
 
+  <p class="toc__note"><a href="#doctoc-h">Back to documentation contents</a></p>
 
   <h3 id="s11">11. Before you install: common questions</h3>
   <h4 id="s11-1">11.1 A large store with heavy traffic</h4>
@@ -1651,10 +1750,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   the one that stops others learning about yours.</p>
   <p>What we can show you is our own demo store, where the widget runs with real
   entries: open Store Feed in the Shopify App Store
-  (https://apps.shopify.com/store-feed) and click "View demo store" there.</p>
+  (<a href="https://apps.shopify.com/store-feed" target="_blank" rel="noopener">https://apps.shopify.com/store-feed</a>) and click "View demo store" there.</p>
   <p>Store Feed also never reads anything outside the store it is installed on,
   so it can't see your other stores or anyone else's (<a href="#s1-4">1.4</a>, <a href="#s9-1">9.1</a>).</p>
 
+  <p class="toc__note"><a href="#doctoc-h">Back to documentation contents</a></p>
 
   <h3 id="s13">13. Discounts page: find any discount</h3>
   <p>All plans. Open <strong>Discounts</strong> in the app menu.</p>
@@ -1692,6 +1792,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     away; a hidden discount shows <strong>Hidden in Store Feed</strong>, whoever on your
     team hid it. On Free the widget shows products only.</li>
   </ul>
+  <p class="toc__note"><a href="#doctoc-h">Back to documentation contents</a></p>
 
   </section>
 
@@ -1708,6 +1809,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="#q1">Do I need to edit my theme code?</a></li>
           <li><a href="#q22">Can I see how it looks on my store before shoppers do?</a></li>
           <li><a href="#q12">Where on my store should I put the widget?</a></li>
+          <li><a href="#q23">How is this different from a popup?</a></li>
           <li><a href="#q13">Will it match my theme?</a></li>
           <li><a href="#q19">What should I call the widget, and what can I put in the footer?</a></li>
           <li><a href="#q14">Which themes is it tested on?</a></li>
@@ -1756,6 +1858,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="faq">
     <h3 id="q12">Where on my store should I put the widget?</h3>
     <p><strong>The header is the best place</strong> - the widget then appears on every page, near the top, where shoppers look first. Page by page:</p> <ul> <li><strong>Home page:</strong> the header, or its own section near the top, so new visitors see the store is active.</li> <li><strong>Product pages:</strong> the header, or a section below the product details - best of all in the column with <strong>Add to cart</strong>, under the button, which is where <strong>Add</strong> in the app puts it. A promotion that covers the product is marked <strong>Viewing</strong> (<a href="#s3-5">3.5</a>).</li> <li><strong>Collection pages:</strong> a section above or below the product grid.</li> <li><strong>Blog posts:</strong> a section below the article - a short way from reading to shopping.</li> <li><strong>Pages from a page builder app:</strong> landing pages built outside the theme editor are still part of your theme, so a widget in the header or footer shows on them too.</li> <li><strong>Checkout:</strong> not possible, Shopify doesn't allow app blocks there. A code added with <strong>Use code</strong> is already in the cart when the shopper gets to checkout (<a href="#s3-3-3">3.3.3</a>).</li> </ul> <p>Full guidance: <a href="#s2-3">2.3</a>.</p>
+  </div>
+  <div class="faq">
+    <h3 id="q23">How is this different from a popup?</h3>
+    <p>A popup covers what the shopper came to see and has to be dismissed before they can go on. The feed sits inside the page, in a section you choose, so nobody has to close anything to keep reading: no overlay, no email gate, no timer. A shopper can fold it to its title bar or close it for that visit, and the choice is remembered while they browse. Each promotion card carries its own terms and end date, so a shopper can check a deal instead of being pushed into it (<a href="#s4-5">4.5</a>, <a href="#s4-6">4.6</a>, <a href="#s3-3-2">3.3.2</a>).</p>
   </div>
   <div class="faq">
     <h3 id="q13">Will it match my theme?</h3>
@@ -1904,13 +2010,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
 
   <section id="changelog" aria-labelledby="changelog-h">
-  <h2 id="changelog-h">Change log</h2>
+  <h2 class="sep-top" id="changelog-h">Change log</h2>
   <p class="sub">Store Feed went live in the Shopify App Store on 7 December 2026. This section lists every released version, newest first, so you can see what changed before anything changes on your store.</p>
 
   <h3 class="shots__h shots__h--first">1.1.0 - 9 December 2026</h3>
   <ul>
     <li>Discounts page (all plans): find any discount by its full code, even when another app created it under a different title, see which app created it, how many times it was used and which active discounts it combines with. On Starter, hide a discount from the widget.</li>
     <li>Analytics (Starter): a new table, Clicks by entry type, shows whether shoppers click products, blog posts or promotions (with a code and automatic), for all devices or one device at a time. The daily CSV export has the same split.</li>
+    <li>After you change your plan, the Store Feed page updates by itself when you come back to it, and "Refresh now" no longer makes the page jump.</li>
   </ul>
 
   <h3 class="shots__h">1.0.1 - 8 December 2026</h3>
@@ -1925,7 +2032,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a class="cta__btn" href="https://apps.shopify.com/store-feed" target="_blank" rel="noopener">Install it on your store</a>
   </div>
 
-  <h2 id="contact">Contact</h2>
+  <h2 class="sep-top" id="contact">Contact</h2>
   <p>Questions, bug reports, feature requests: <a class="mail" data-u="fhccbeg" data-d="tebjobbfg.cy">support (at) growboost.pl</a> - we reply within 24 hours on business days. If your question is about a documentation section, mention its number (for example 6.2).</p>
 
   <p class="meta">

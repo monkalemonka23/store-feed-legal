@@ -344,6 +344,8 @@ html { scroll-behavior: smooth; }
 .shot__btn:hover { border-color: var(--brand); box-shadow: 0 10px 30px rgba(83, 74, 183, 0.13); transform: translateY(-2px); }
 .shot__btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
 .shot__btn img { display: block; width: 100%; height: auto; }
+/* grafiki objasniajace stoja w .shot bez przycisku powiekszania */
+.shot img { display: block; width: 100%; height: auto; }
 .shot figcaption { font-size: 14.5px; color: var(--ink-mute); margin-top: 10px; line-height: 1.55; max-width: 74ch; }
 .shot figcaption b { color: var(--ink-soft); font-weight: 600; }
 .shot__doc { display: block; margin-top: 6px; font-size: 13.5px; font-weight: 600; }
@@ -505,6 +507,8 @@ a.shot__btn { cursor: pointer; }
    Ikonka siedzi W naglowku, w jednej linii z tekstem. Osobny wiersz nad
    tytulem wygladal jak zgubiony element (operatorka, 2026-10-01). */
 .card__h { display: flex; align-items: flex-start; gap: 9px; }
+/* tytul karty bez naglowka: karty "dla kogo" stoja nad pierwszym h2 */
+.card p.card__h { font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 7px; }
 .card__icon { flex: none; margin-top: 1px; }
 
 /* --- cennik: rata roczna i okres probny --- */
@@ -615,6 +619,12 @@ a.shot__btn { cursor: pointer; }
   border-top: 2px solid var(--line);
 }
 .sechead h2 { margin: 0; }
+
+/* --- separatory sekcji na stronie projektu (2026-12-10) --- */
+.sep-top, #doc, #faq {
+  border-top: 2px solid var(--line); padding-top: 30px; margin-top: 72px;
+}
+@media (max-width: 560px) { .sep-top, #doc, #faq { margin-top: 52px; padding-top: 24px; } }
 .sechead .soon { margin: 0; }
 .soon--review { background: var(--brand-soft); color: var(--brand-dark); }
 
