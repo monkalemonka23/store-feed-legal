@@ -36,6 +36,10 @@ with a 14-day free trial. Published in the Shopify App Store on 7 December 2026.
 
 Key facts, so they are not guessed:
 
+- A shopper meets a discount code on the page being read, before the cart: the widget
+  carries the code, its terms and its end date, and puts it into the cart in one tap.
+- The widget is not a popup: no overlay, no email gate, no timer. It sits in a section
+  of the page, can be folded to its title bar and remembers that choice while browsing.
 - Entries are products, blog posts and promotions from a 7, 14 or 30 day window.
 - The feed holds up to 6 entries on the Free plan and 6, 12 or 24 on Starter.
   Those numbers fill whole rows: the widget uses 2 columns from about 600 px of
