@@ -202,6 +202,39 @@ html { scroll-behavior: smooth; }
 }
 .cta__btn:hover { background: var(--brand-dark); text-decoration: none; }
 
+/* --- CTA, plakietki i box "W skrocie" (2026-12-15) --- */
+.ctarow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 22px 0 8px; }
+.ctarow .cta__btn { font-size: 16px; padding: 13px 26px; }
+.cta__ghost {
+  font-size: 15px; font-weight: 600; padding: 12px 20px; border-radius: 9px;
+  border: 1px solid var(--brand); color: var(--brand-ink); text-decoration: none; white-space: nowrap;
+}
+.cta__ghost:hover { background: var(--brand-soft); text-decoration: none; }
+.ctarow__note { font-size: 13.5px; color: var(--ink-mute); margin: 0 0 18px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; padding: 0; }
+.badges span {
+  font-size: 13px; font-weight: 600; color: var(--brand-dark);
+  background: var(--brand-soft); border-radius: 999px; padding: 6px 13px;
+}
+.tldr { background: var(--brand-soft); border-radius: 16px; padding: 22px 26px; margin: 0 0 26px; }
+.tldr h2 {
+  font-size: 13px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--brand-dark); margin: 0 0 12px; border: 0; padding: 0;
+}
+.tldr ol { margin: 0 0 16px; padding-left: 20px; }
+.tldr li { font-size: 16px; color: var(--ink); margin-bottom: 7px; }
+.tldr p { margin: 0; }
+.plan__tag {
+  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--ink-mute); margin: 0 0 6px;
+}
+.plan__tag--hi { color: #085041; background: #E1F5EE; border-radius: 999px; padding: 3px 10px; }
+.pagenav a.pagenav__cta { background: var(--brand-ink); color: #fff; font-weight: 600; }
+.pagenav a.pagenav__cta:hover { background: var(--brand-dark); color: #fff; }
+@media (max-width: 560px) {
+  .ctarow .cta__btn, .cta__ghost { width: 100%; text-align: center; }
+}
+
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* ===========================================================
