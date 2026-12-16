@@ -1,14 +1,18 @@
 # -*- coding: utf-8 -*-
 """Sprawdzenia strony przed zgloszeniem gotowosci (CLAUDE.md):
-axe-core WCAG 2.1 A/AA na 4 stronach x 2 szerokosci, brak poziomego paska
-na 6 szerokosciach, bledy w konsoli.
+struktura HTML (tools/check_html.py), axe-core WCAG 2.1 A/AA na 5 stronach
+x 2 szerokosci, brak poziomego paska na 6 szerokosciach, bledy w konsoli.
 
   python3 -m http.server 8899 --bind 127.0.0.1   (w katalogu repo)
   python3 tools/check_www.py [sciezka/do/chrome]
 """
 import asyncio
 import glob
+import os
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import check_html
 
 from axe_core_python.async_playwright import Axe
 from playwright.async_api import async_playwright
@@ -32,6 +36,12 @@ def find_chrome():
 async def main():
     axe = Axe()
     bad = 0
+    for path in check_html.PAGES:
+        problems = check_html.check(path)
+        bad += len(problems)
+        print('html %-32s problemow: %d' % ('/' + path, len(problems)))
+        for x in problems:
+            print('        ', x)
     async with async_playwright() as pw:
         b = await pw.chromium.launch(executable_path=find_chrome(), args=['--no-sandbox'])
         for path in PAGES:

@@ -42,7 +42,7 @@
 
 
   /* ---------- biezaca sekcja w przyklejonym pasku ---------- */
-  var nav = document.querySelector('.pagenav');
+  var nav = document.querySelector('.sitenav');
   if (nav && 'IntersectionObserver' in window) {
     var links = {}, targets = [];
     Array.prototype.forEach.call(nav.querySelectorAll('a[href^="#"]'), function (a) {
@@ -64,7 +64,7 @@
           if (id === current) { links[id].setAttribute('aria-current', 'true'); }
           else { links[id].removeAttribute('aria-current'); }
         }
-      }, { rootMargin: '-70px 0px -55% 0px', threshold: 0 });
+      }, { rootMargin: '-140px 0px -55% 0px', threshold: 0 });
       targets.forEach(function (t) { spy.observe(t); });
     }
   }

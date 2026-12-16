@@ -23,7 +23,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.wrap { max-width: 760px; margin: 0 auto; padding: 52px 24px 80px; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 30px 24px 80px; }
 
 p { margin-bottom: 16px; color: #333; }
 a { color: var(--brand-ink); text-decoration: none; }
@@ -47,6 +47,12 @@ a:hover { text-decoration: underline; }
   padding-bottom: 16px; margin-bottom: 30px;
   border-bottom: 1px solid var(--line);
 }
+/* Strony prawne maja wlasny logotyp (.logo) w tym samym pasku. */
+.sitebar .logo { display: flex; align-items: center; gap: 10px; flex: none; }
+.sitebar .logo-name { font-size: 16px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+/* ponizej 560 px "by GrowBoost" lamalo pasek na trzy rzedy (173 px) */
+@media (max-width: 560px) { .sitebar .logo-name span { display: none; } }
+.sitebar .logo-name span { color: var(--brand-ink); font-weight: 500; }
 
 /* --- hero --- */
 .pill {
@@ -229,8 +235,6 @@ html { scroll-behavior: smooth; }
   text-transform: uppercase; color: var(--ink-mute); margin: 0 0 6px;
 }
 .plan__tag--hi { color: #085041; background: #E1F5EE; border-radius: 999px; padding: 3px 10px; }
-.pagenav a.pagenav__cta { background: var(--brand-ink); color: #fff; font-weight: 600; }
-.pagenav a.pagenav__cta:hover { background: var(--brand-dark); color: #fff; }
 @media (max-width: 560px) {
   .ctarow .cta__btn, .cta__ghost { width: 100%; text-align: center; }
 }
@@ -241,7 +245,7 @@ html { scroll-behavior: smooth; }
    Struktura wielu projektow (2026-09-30)
    - strona glowna = lista projektow (.projects)
    - podstrona projektu = jedna strona z sekcjami #doc, #faq,
-     #changelog (.pagenav, .doc, .chg)
+     #changelog (.sitebar, .doc, .chg)
    =========================================================== */
 
 /* --- okruszki --- */
@@ -271,19 +275,6 @@ html { scroll-behavior: smooth; }
 }
 .badge--soon { background: #FAECE7; color: #712B13; }
 .badge--live { background: #E1F5EE; color: #085041; }
-
-/* --- nawigacja po sekcjach podstrony --- */
-.pagenav {
-  display: flex; flex-wrap: wrap; gap: 8px;
-  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-  padding: 14px 0; margin: 40px 0 0;
-  position: sticky; top: 0; background: var(--paper); z-index: 5;
-}
-.pagenav a {
-  font-size: 14px; font-weight: 600; padding: 6px 13px;
-  border-radius: 999px; background: var(--brand-soft); color: var(--brand-dark);
-}
-.pagenav a:hover { background: var(--brand-ink); color: #fff; text-decoration: none; }
 
 /* --- dokumentacja --- */
 .doc > h3 {
@@ -341,8 +332,6 @@ html { scroll-behavior: smooth; }
 
 @media (max-width: 560px) {
   .project { flex-direction: column; gap: 12px; }
-  .pagenav { gap: 6px; padding: 10px 0; }
-  .pagenav a { font-size: 13px; padding: 5px 10px; }
 }
 
 /* ===========================================================
@@ -430,20 +419,6 @@ a.shot__btn { cursor: pointer; }
    Responsywnosc - poprawki po pomiarach w przegladarce
    (Chromium, 360 / 390 / 768 / 1024 / 1440 px, 2026-09-30)
    =========================================================== */
-
-/* Pasek sekcji zajmowal 92 px wysokosci na telefonie (trzy rzedy
-   plakietek). Jeden rzad przewijany w bok schodzi do ~46 px. */
-@media (max-width: 700px) {
-  .pagenav {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  .pagenav::-webkit-scrollbar { display: none; }
-  .pagenav a { white-space: nowrap; flex: none; }
-}
 
 /* Licznik lamal sie na dwa rzedy ponizej ~400 px (141 px wysokosci). */
 @media (max-width: 400px) {
@@ -557,8 +532,8 @@ a.shot__btn { cursor: pointer; }
 /* --- kotwice: kazdy cel skoku schodzi spod przyklejonego paska sekcji.
        Wczesniej regula obejmowala tylko wybrane naglowki, wiec np. #q1
        ladowalo na y=-1, czyli pod paskiem (zmierzone w Chromium). --- */
-[id] { scroll-margin-top: 86px; }
-@media (max-width: 700px) { [id] { scroll-margin-top: 62px; } }
+[id] { scroll-margin-top: 140px; }
+@media (min-width: 940px) { [id] { scroll-margin-top: 108px; } }
 
 /* ===========================================================
    Strona glowna: blog, wideo, stock (2026-10-01)
@@ -608,7 +583,7 @@ a.shot__btn { cursor: pointer; }
 }
 .stock-shot__tag span { display: block; font-size: 12.5px; font-weight: 400; opacity: 0.88; }
 .stock-shot__desc { font-size: 14.5px; color: var(--ink-mute); margin: 10px 0 0; }
-.stockgrid__note { margin-top: 26px; }
+.stockgrid__note { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
 .stock__btn {
   display: inline-block; font-size: 15px; font-weight: 600;
   padding: 11px 22px; border-radius: 9px;
@@ -666,8 +641,8 @@ a.shot__btn { cursor: pointer; }
 }
 
 /* --- biezaca sekcja w przyklejonym pasku --- */
-.pagenav a[aria-current="true"] {
-  background: var(--brand-ink); color: #fff;
+.sitenav a[aria-current="true"] {
+  background: var(--brand-soft); color: var(--brand-dark); font-weight: 600;
 }
 
 /* ===========================================================
@@ -676,7 +651,7 @@ a.shot__btn { cursor: pointer; }
    cookies i puste ramki zrzutow.
    =========================================================== */
 @media print {
-  .pagenav, .skip, .gb-consent, .lb, .toc--inline,
+  .sitebar, .skip, .gb-consent, .lb, .toc--inline,
   .cd, #notify-form, .nf__ok, .cta, .ideas, .stockgrid, .shots { display: none !important; }
   body { font-size: 11.5pt; color: #000; background: #fff; }
   .wrap { max-width: none; padding: 0; }
@@ -700,7 +675,7 @@ a.shot__btn { cursor: pointer; }
    przechodzi i tu.
    =========================================================== */
 
-.container { max-width: 720px; margin: 0 auto; padding: 52px 24px 80px; }
+.container { max-width: 720px; margin: 0 auto; padding: 30px 24px 80px; }
 
 .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 .logo-mark { width: 34px; height: 34px; border-radius: 8px; display: block; }
@@ -791,3 +766,107 @@ a.shot__btn { cursor: pointer; }
 }
 .video iframe { display: block; width: 100%; height: 100%; border: 0; }
 .video__note { font-size: 13.5px; color: var(--ink-mute); margin: 12px 0 0; }
+
+/* ===========================================================
+   Pasek na gorze kazdej strony: logo, menu, glowna akcja
+   (2026-12-16). Pasek stoi POZA .wrap, zeby bialy pas szedl
+   przez cala szerokosc okna bez jednostek vw - vw liczy sie
+   razem z paskiem przewijania i dodaje poziomy pasek.
+   =========================================================== */
+.sitebar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.sitebar__in {
+  max-width: 1080px; margin: 0 auto; padding: 8px 24px;
+  display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap;
+}
+.sitebar .brand { flex: none; }
+.sitebar .brand__name { font-size: 17px; }
+.sitenav {
+  order: 3; flex: 1 1 100%;
+  display: flex; gap: 2px; overflow-x: auto;
+  scrollbar-width: none; -ms-overflow-style: none;
+  padding-bottom: 2px;
+}
+.sitenav::-webkit-scrollbar { display: none; }
+.sitenav a {
+  font-size: 13.5px; font-weight: 500; color: var(--ink-soft);
+  padding: 4px 10px; border-radius: 8px; white-space: nowrap;
+}
+.sitenav a:hover, .sitenav a:focus-visible {
+  background: var(--brand-soft); color: var(--brand-dark); text-decoration: none;
+}
+.sitebar__cta {
+  margin-left: auto; flex: none;
+  font-size: 14px; font-weight: 600; color: #fff; background: var(--brand-ink);
+  padding: 9px 16px; border-radius: 10px; white-space: nowrap;
+}
+.sitebar__cta:hover { background: var(--brand-dark); color: #fff; text-decoration: none; }
+@media (min-width: 940px) {
+  .sitebar__in { flex-wrap: nowrap; padding: 9px 24px; }
+  .sitenav a { font-size: 14px; padding: 5px 10px; }
+  .sitenav { order: 2; flex: 1 1 auto; justify-content: flex-end; padding-right: 6px; }
+  .sitebar__cta { order: 3; margin-left: 0; }
+}
+@media (max-width: 939px) {
+  .sitebar .brand__mark { width: 28px; height: 28px; }
+  .sitebar .brand__name { font-size: 16px; }
+  .sitebar__cta { padding: 7px 13px; font-size: 13.5px; }
+}
+@media (max-width: 420px) {
+  .sitebar__in { padding: 8px 16px; }
+}
+
+/* ===========================================================
+   Sekcje z wyliczeniami, ktore zwijaja sie po przewinieciu
+   (2026-12-16). Naglowek zostaje widoczny, opis chowa sie i
+   obok naglowka staje zielona buzka: "tym zajmuje sie Store
+   Feed". Bez JavaScriptu nic sie nie chowa - klasy dodaje
+   assets/steps.js.
+   =========================================================== */
+.steps { list-style: none; margin: 0 0 22px; padding: 0; counter-reset: step; }
+.step {
+  border-top: 1px solid var(--line);
+  padding: 16px 0 14px;
+}
+.step:last-child { border-bottom: 1px solid var(--line); }
+.step__h {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 18px; font-weight: 650; letter-spacing: -0.01em; color: var(--ink);
+  margin: 0;
+}
+.step__face { flex: none; opacity: 0; transition: opacity .35s ease; }
+.step__body {
+  overflow: hidden; max-height: 24rem; opacity: 1;
+  transition: max-height .45s ease, opacity .3s ease, margin-top .45s ease;
+  margin-top: 8px; padding-left: 36px;
+}
+.step__body p { font-size: 15.5px; color: var(--ink-mute); margin: 0; max-width: 72ch; }
+.step.is-done .step__body { max-height: 0; opacity: 0; margin-top: 0; }
+.step.is-done .step__face { opacity: 1; }
+/* klawiatura: wejscie tabem w schowany opis rozwija go z powrotem */
+.step:focus-within .step__body { max-height: 24rem; opacity: 1; margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) {
+  .step__body, .step__face { transition: none; }
+}
+@media (max-width: 560px) { .step__h { font-size: 17px; } }
+
+/* --- buzki: zadowolona i zmartwiona --- */
+.face { flex: none; vertical-align: -5px; }
+.tbl .face { margin-right: 8px; }
+
+/* --- cennik: dwa plany obok siebie, Starter pierwszy --- */
+@media (min-width: 680px) {
+  .plans { grid-template-columns: 1.15fr 0.85fr; align-items: start; }
+}
+.plan--muted { background: #FAFAFC; border-color: var(--line); }
+.plan--muted .plan__name { color: var(--ink-mute); }
+.plan--muted .plan__price { font-size: 24px; }
+.plan--muted li { font-size: 14px; }
+.plan__note { font-size: 13.5px; color: var(--ink-mute); margin: 12px 0 0; }
+
+/* --- tabela obaw: trzy kolumny zdan, nie znacznikow --- */
+.tbl--prose td:first-child { width: 34%; color: var(--ink); font-weight: 600; }
+.tbl--prose td { vertical-align: top; }
