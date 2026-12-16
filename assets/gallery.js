@@ -42,7 +42,7 @@
 
 
   /* ---------- biezaca sekcja w przyklejonym pasku ---------- */
-  var nav = document.querySelector('.sitenav');
+  var nav = document.querySelector('.barnav');
   if (nav && 'IntersectionObserver' in window) {
     var links = {}, targets = [];
     Array.prototype.forEach.call(nav.querySelectorAll('a[href^="#"]'), function (a) {
