@@ -1,16 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://growboost.pl/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <image:image>
       <image:loc>https://growboost.pl/assets/shots/feed-starter-1200.jpg</image:loc>
     </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/8U2MmFwHepE/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Store Feed: New Arrivals - what it puts on your storefront</video:title>
+      <video:description>About a minute: how the Store Feed app shows discount codes, new products and blog posts on every page of a Shopify store, with no theme code and no banner to rewrite.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/8U2MmFwHepE</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
   </url>
   <url>
     <loc>https://growboost.pl/store-feed-new-arrivals/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <image:image>
       <image:loc>https://growboost.pl/assets/shots/feed-starter-1200.jpg</image:loc>
     </image:image>
@@ -47,13 +56,21 @@
     <image:image>
       <image:loc>https://growboost.pl/assets/shots/panel-chat-1200.jpg</image:loc>
     </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/8U2MmFwHepE/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Store Feed: New Arrivals - what it puts on your storefront</video:title>
+      <video:description>About a minute: how the Store Feed app shows discount codes, new products and blog posts on every page of a Shopify store, with no theme code and no banner to rewrite.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/8U2MmFwHepE</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
   </url>
   <url>
     <loc>https://growboost.pl/store-feed-new-arrivals/terms/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://growboost.pl/privacy-policy/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
 </urlset>

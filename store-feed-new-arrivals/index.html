@@ -26,11 +26,12 @@
 <link rel="icon" href="/favicon.ico?v=20261112" sizes="any">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64-v2.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon-v2.png">
-<link rel="stylesheet" href="/assets/site.css?v=20261215">
+<link rel="stylesheet" href="/assets/site.css?v=20261216">
 <link rel="stylesheet" href="/assets/consent.css?v=20261112">
 <script src="/assets/consent.js?v=20261112"></script>
-<script src="/assets/gallery.js?v=20261112" defer></script>
+<script src="/assets/gallery.js?v=20261216" defer></script>
 <script src="/assets/mail.js?v=20261112" defer></script>
+<script src="/assets/steps.js?v=20261216" defer></script>
 
 <script type="application/ld+json">
 {
@@ -178,17 +179,19 @@
   "@type": "ItemList",
   "name": "Store Feed - contents of this page",
   "itemListOrder": "https://schema.org/ItemListOrderAscending",
-  "numberOfItems": 9,
+  "numberOfItems": 11,
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Video", "url": "https://growboost.pl/store-feed-new-arrivals/#video" },
-    { "@type": "ListItem", "position": 2, "name": "Why you need Store Feed", "url": "https://growboost.pl/store-feed-new-arrivals/#overview" },
+    { "@type": "ListItem", "position": 1, "name": "How Store Feed helps you", "url": "https://growboost.pl/store-feed-new-arrivals/#overview" },
+    { "@type": "ListItem", "position": 2, "name": "When it makes a difference", "url": "https://growboost.pl/store-feed-new-arrivals/#scenarios" },
     { "@type": "ListItem", "position": 3, "name": "Pricing", "url": "https://growboost.pl/store-feed-new-arrivals/#pricing" },
-    { "@type": "ListItem", "position": 4, "name": "Tutorial", "url": "https://growboost.pl/store-feed-new-arrivals/#tutorial" },
-    { "@type": "ListItem", "position": 5, "name": "Screenshots", "url": "https://growboost.pl/store-feed-new-arrivals/#screens" },
-    { "@type": "ListItem", "position": 6, "name": "Documentation", "url": "https://growboost.pl/store-feed-new-arrivals/#doc" },
-    { "@type": "ListItem", "position": 7, "name": "FAQ", "url": "https://growboost.pl/store-feed-new-arrivals/#faq" },
-    { "@type": "ListItem", "position": 8, "name": "Change log", "url": "https://growboost.pl/store-feed-new-arrivals/#changelog" },
-    { "@type": "ListItem", "position": 9, "name": "Contact", "url": "https://growboost.pl/store-feed-new-arrivals/#contact" }
+    { "@type": "ListItem", "position": 4, "name": "Why it is safe for your store", "url": "https://growboost.pl/store-feed-new-arrivals/#proof" },
+    { "@type": "ListItem", "position": 5, "name": "Video", "url": "https://growboost.pl/store-feed-new-arrivals/#video" },
+    { "@type": "ListItem", "position": 6, "name": "Tutorial", "url": "https://growboost.pl/store-feed-new-arrivals/#tutorial" },
+    { "@type": "ListItem", "position": 7, "name": "Screenshots", "url": "https://growboost.pl/store-feed-new-arrivals/#screens" },
+    { "@type": "ListItem", "position": 8, "name": "Documentation", "url": "https://growboost.pl/store-feed-new-arrivals/#doc" },
+    { "@type": "ListItem", "position": 9, "name": "FAQ", "url": "https://growboost.pl/store-feed-new-arrivals/#faq" },
+    { "@type": "ListItem", "position": 10, "name": "Change log", "url": "https://growboost.pl/store-feed-new-arrivals/#changelog" },
+    { "@type": "ListItem", "position": 11, "name": "Contact", "url": "https://growboost.pl/store-feed-new-arrivals/#contact" }
   ]
 }
 </script>
@@ -223,34 +226,61 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <a class="skip" href="#toc-h">Skip to contents</a>
 
-<main class="wrap" id="main">
+<svg class="sr-only" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute">
+  <symbol id="face-happy" viewBox="0 0 32 32">
+    <circle cx="16" cy="16" r="15" fill="#DCF3EA" stroke="#0F6E56" stroke-width="2"/>
+    <circle cx="11" cy="13" r="2" fill="#0F6E56"/><circle cx="21" cy="13" r="2" fill="#0F6E56"/>
+    <path d="M9.5 19.5c1.7 3 4 4.5 6.5 4.5s4.8-1.5 6.5-4.5" fill="none" stroke="#0F6E56" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="face-sad" viewBox="0 0 32 32">
+    <circle cx="16" cy="16" r="15" fill="#FBE4E0" stroke="#A3321C" stroke-width="2"/>
+    <circle cx="11" cy="13" r="2" fill="#A3321C"/><circle cx="21" cy="13" r="2" fill="#A3321C"/>
+    <path d="M9.5 23c1.7-3 4-4.5 6.5-4.5s4.8 1.5 6.5 4.5" fill="none" stroke="#A3321C" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+</svg>
 
-  <header class="pagehead">
+<header class="sitebar">
+  <div class="sitebar__in">
     <a class="brand" href="/">
       <svg class="brand__mark" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true" focusable="false"><defs><linearGradient id="gbg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8B82EE"/><stop offset="1" stop-color="#6F68BE"/></linearGradient></defs><rect width="48" height="48" rx="3.24" fill="#7F77DD"/><circle cx="24" cy="24" r="21.96" fill="#fff"/><path d="M6.76 36.56V23.58a4.02 4.02 0 0 1 8.04 0v12.98Z" fill="url(#gbg)"/><path d="M17.04 36.56V18.88a5.16 5.16 0 0 1 10.32 0v17.68Z" fill="url(#gbg)"/><path d="M29.68 36.56V15.38a5.78 5.78 0 0 1 11.56 0v21.18Z" fill="url(#gbg)"/></svg>
       <span class="brand__name">Grow<span>Boost</span></span>
     </a>
-  </header>
+    <nav class="sitenav" aria-label="Sections of this page">
+      <a href="#overview">How it helps</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#proof">Why it is safe</a>
+      <a href="#video">Video</a>
+      <a href="#screens">Screenshots</a>
+      <a href="#doc">Docs</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="sitebar__cta" href="https://apps.shopify.com/store-feed" target="_blank" rel="noopener">Install the app<span class="sr-only"> (opens the Shopify App Store in a new tab)</span></a>
+  </div>
+</header>
+
+<main class="wrap" id="main">
 
   <p class="crumbs"><a href="/">Projects</a><span>/</span>Store Feed: New Arrivals</p>
 
   <p class="pill">Shopify app</p>
-  <h1>Your store always has something going on - <em>even when you do not</em></h1>
+  <h1>The Shopify app that shows your discount codes and new arrivals on every page - <em>even when you are not there</em></h1>
   <p class="lead">Store Feed is a Shopify app that shows your discount codes, your new arrivals and your blog posts on every page of your store, by itself. Nothing to rewrite when a promotion starts, nothing to take down when it ends, no theme code either way.</p>
 
   <p class="ctarow">
     <a class="cta__btn" href="https://apps.shopify.com/store-feed" target="_blank" rel="noopener">Add Store Feed free</a>
     <a class="cta__ghost" href="https://apps.shopify.com/store-feed" target="_blank" rel="noopener">See it on a live store</a>
   </p>
-  <p class="ctarow__note">Install and set it up in 2 to 7 minutes. The live demo opens from the <strong>View demo store</strong> button on the App Store listing.</p>
+  <p class="ctarow__note">Installing takes about 2 minutes. Going through the settings as well: 2 to 7 minutes in all. The live demo opens from the <strong>View demo store</strong> button on the App Store listing.</p>
 
-  <p class="badges"><span>17 KB added to a page</span><span>0 layout shift</span><span>0 personal data, 0 cookies</span></p>
+  <p class="badges"><span>No measured drop in your PageSpeed score (17 KB)</span><span>The page never jumps (0 layout shift)</span><span>Nothing to add to your privacy policy (0 cookies, 0 customer data)</span></p>
+  <p class="ctarow__note">Each of those three is a measurement, not a promise - <a href="#proof">here is how each one was taken</a>. Merchants call it a widget, an add-on or a plugin; Shopify calls it an app with a storefront app block. It is the same thing: you place it in the Theme Editor and no theme code changes.</p>
 
   <aside class="tldr" aria-labelledby="tldr-h">
     <h2 id="tldr-h">In short</h2>
     <ol>
       <li>Store Feed shows your discount codes, your new products and your blog posts on every page of your Shopify store.</li>
-      <li>You add it as an app block in 2 to 7 minutes, with no theme code to edit.</li>
+      <li>Installing takes about 2 minutes, settings and all 2 to 7 - and there is no theme code to edit, on the way in or out.</li>
       <li>Free plan with no time limit. Starter from $7.99 a month, with a 14-day free trial.</li>
     </ol>
     <p><a class="cta__btn" href="https://apps.shopify.com/store-feed" target="_blank" rel="noopener">Add Store Feed free</a></p>
@@ -287,8 +317,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
   <section id="quick" aria-labelledby="quick-h">
-  <h2 class="sep-top" id="quick-h">Quick answers</h2>
-  <p class="sub">The four questions merchants ask before they install. The rest, and troubleshooting, are in the <a href="#faq">FAQ</a> below.</p>
+  <h2 class="sep-top" id="quick-h">The four questions merchants ask first</h2>
+  <p class="sub">Answered in one line each. The rest, and troubleshooting, are in the <a href="#faq">FAQ</a> below.</p>
 
   <ul class="grid">
     <li class="card">
@@ -314,8 +344,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
   <section id="video" aria-labelledby="video-h">
-  <h2 class="sep-top" id="video-h">Video</h2>
-  <p class="sub">About a minute: what Store Feed puts on your storefront, and why it earns the place.</p>
+  <h2 class="sep-top" id="video-h">One minute to see your best performing employee</h2>
+  <p class="sub">What Store Feed puts on your storefront, and why it earns the place - it works every day, on every page, and never asks for a day off.</p>
 
   <div class="bleed">
   <div class="video">
@@ -326,27 +356,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             allowfullscreen></iframe>
   </div>
   </div>
-  <p class="video__note">The film is hosted on YouTube and plays here through the privacy-enhanced player. Starting it lets YouTube set its own cookies - <a href="/privacy-policy/#p9">what that covers</a>. Prefer to watch it there? <a href="https://youtu.be/8U2MmFwHepE" target="_blank" rel="noopener">Open it on YouTube</a>. The step-by-step film is under <a href="#tutorial">Tutorial</a>, and still pictures of every screen are in <a href="#screens">Screenshots</a>.</p>
+  <p class="video__note">Hosted on YouTube and played through the privacy-enhanced player; starting it lets YouTube set its own cookies (<a href="/privacy-policy/#p9">what that covers</a>). <a href="https://youtu.be/8U2MmFwHepE" target="_blank" rel="noopener">Open on YouTube</a> &middot; <a href="#tutorial">step-by-step film</a> &middot; <a href="#screens">screenshots</a></p>
   </section>
-
-  <nav class="pagenav" aria-label="Sections of this page">
-    <a href="#overview">Why you need it</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#video">Video</a>
-    <a href="#screens">Screenshots</a>
-    <a href="#doc">Documentation</a>
-    <a href="#faq">FAQ</a>
-    <a class="pagenav__cta" href="https://apps.shopify.com/store-feed" target="_blank" rel="noopener">Install on your store</a>
-  </nav>
-
 
   <nav class="toc toc--cols" aria-labelledby="toc-h">
     <h2 class="toc__h" id="toc-h">Contents</h2>
     <ol>
-      <li><a href="#overview">Why you need Store Feed</a></li>
+      <li><a href="#overview">How Store Feed helps you</a></li>
+      <li><a href="#scenarios">When it makes a difference</a></li>
       <li><a href="#pricing">Pricing</a></li>
-      <li><a href="#video">Video</a></li>
-      <li><a href="#tutorial">Tutorial</a></li>
+      <li><a href="#proof">Why it is safe for your store</a></li>
+      <li><a href="#video">Video: one minute</a></li>
+      <li><a href="#tutorial">Tutorial: the whole setup</a></li>
       <li><a href="#screens">Screenshots</a></li>
       <li><a href="#doc">Documentation</a>
         <ol>
@@ -385,29 +406,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section id="overview" aria-labelledby="overview-h">
 
-  <h2 class="sep-top" id="overview-h">Why you need Store Feed</h2>
-  <p class="sub">Five jobs it takes off your hands, whatever you sell.</p>
+  <h2 class="sep-top" id="overview-h">How Store Feed helps you</h2>
+  <p class="sub">Five jobs it takes off your hands, whatever you sell. Each one gets a green face as you scroll past it: that part is handled.</p>
 
-  <ul class="grid">
-    <li class="card">
-      <p class="card__h"><span>Peace of mind</span></p>
-      <p>No more wondering whether shoppers see your promotion. A code shows while they are still choosing, instead of waiting in the cart for the ones who get that far.</p>
+  <ul class="steps">
+    <li class="step">
+      <p class="step__h"><svg class="face step__face" width="26" height="26" aria-hidden="true" focusable="false"><use href="#face-happy"></use></svg><span>Peace of mind</span></p>
+      <div class="step__body"><p>No more wondering whether shoppers see your promotion. A code shows while they are still choosing, instead of waiting in the cart for the ones who get that far.</p></div>
     </li>
-    <li class="card">
-      <p class="card__h"><span>Automation</span></p>
-      <p>The app reads your new products, your promotions and your posts by itself. No dates to swap by hand, no banner to redo, nothing to remember on the morning a sale ends.</p>
+    <li class="step">
+      <p class="step__h"><svg class="face step__face" width="26" height="26" aria-hidden="true" focusable="false"><use href="#face-happy"></use></svg><span>Automation</span></p>
+      <div class="step__body"><p>The app reads your new products, your promotions and your posts by itself. No dates to swap by hand, no banner to redo, nothing to remember on the morning a sale ends.</p></div>
     </li>
-    <li class="card">
-      <p class="card__h"><span>Control</span></p>
-      <p>You decide which codes shoppers see and on which pages the widget appears. Change a discount in Shopify and the feed follows it, including the day it stops.</p>
+    <li class="step">
+      <p class="step__h"><svg class="face step__face" width="26" height="26" aria-hidden="true" focusable="false"><use href="#face-happy"></use></svg><span>Control</span></p>
+      <div class="step__body"><p>You decide which codes shoppers see and on which pages the widget appears. Change a discount in Shopify and the feed follows it, including the day it stops.</p></div>
     </li>
-    <li class="card">
-      <p class="card__h"><span>A store that looks alive</span></p>
-      <p>Your shop reads as active even in a week when you publish nothing: what is already there is shown where people actually look.</p>
+    <li class="step">
+      <p class="step__h"><svg class="face step__face" width="26" height="26" aria-hidden="true" focusable="false"><use href="#face-happy"></use></svg><span>A store that looks alive</span></p>
+      <div class="step__body"><p>Your shop reads as active even in a week when you publish nothing: what is already there is shown where people actually look.</p></div>
     </li>
-    <li class="card">
-      <p class="card__h"><span>Your time back</span></p>
-      <p>Keep doing your work. The app says what you have done, on every page, without asking you for anything extra.</p>
+    <li class="step">
+      <p class="step__h"><svg class="face step__face" width="26" height="26" aria-hidden="true" focusable="false"><use href="#face-happy"></use></svg><span>Your time back</span></p>
+      <div class="step__body"><p>Keep doing your work. The app says what you have done, on every page, without asking you for anything extra.</p></div>
     </li>
   </ul>
 
@@ -436,10 +457,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <p class="ctarow">
     <a class="cta__btn" href="https://apps.shopify.com/store-feed" target="_blank" rel="noopener">See what you gain</a>
   </p>
-  <p class="ctarow__note">Install and set it up in 2 to 7 minutes. Free plan, no time limit.</p>
+  <p class="ctarow__note">About 2 minutes to install, 2 to 7 with the settings. Free plan, no time limit.</p>
 
-  <h2 class="sep-top" id="pricing">Pricing</h2>
-  <p class="sub">Starter is the full app, with a 14-day free trial and nothing charged before it ends. Free stays free for as long as you want it.</p>
+  <h2 class="sep-top" id="pricing">What it costs, and what it saves you</h2>
+  <p class="sub">Starter is the whole app, with a 14-day free trial and nothing charged before the trial ends. Free stays free for as long as you want it - no trial to start, no card, no time limit.</p>
 
   <ul class="plans">
     <li class="plan plan--hi">
@@ -447,18 +468,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="plan__name">Starter</p>
       <p class="plan__price">$7.99 <small>/ month</small></p>
       <p class="plan__alt">or <strong>$79.99 a year</strong>, which is $6.66 a month: 17% off, $15.89 saved against paying monthly</p>
-      <p class="plan__alt">Under $0.27 a day on the yearly plan.</p>
+      <p class="plan__alt">Under $0.22 a day on the yearly plan. One recovered cart may even pay for the whole year - how many it takes depends on what a basket is worth in your store.</p>
       <p class="plan__trial">14-day free trial</p>
       <ul>
         <li>6, 12 or 24 entries</li>
-    <li class="plan">
+        <li>Products, blog posts and promotions with discount codes</li>
+        <li>Accent color and icon style (Flat, 3D, Emoticon)</li>
+        <li>Chosen collections and blogs only, excluded tags</li>
+        <li>Views, clicks and click-rate statistics, with CSV export</li>
+        <li>Your own footer text, or no footer</li>
+      </ul>
+    </li>
+    <li class="plan plan--muted">
       <p class="plan__tag">To start with</p>
       <p class="plan__name">Free</p>
       <p class="plan__price">$0</p>
       <ul>
         <li>Up to 6 entries</li>
+        <li>New products only</li>
+        <li>Title, corner style, close button, per-device visibility</li>
+        <li>Emoticon icons</li>
+        <li>Store Feed icon in the widget footer</li>
+      </ul>
+      <p class="plan__note">No time limit. Switch to Starter whenever the feed runs out of room.</p>
+    </li>
   </ul>
-  <p class="sub">14 days at $0: the whole of Starter, with the click statistics, before anything is charged. Full side-by-side list: <a href="#s1-1">Documentation 1.1</a>.</p>
+  <p class="sub">14 days at $0: the whole of Starter, click statistics included, before anything is charged. Full side-by-side list: <a href="#s1-1">Documentation 1.1</a>.</p>
 
   <p class="ctarow">
     <a class="cta__btn" href="https://apps.shopify.com/store-feed" target="_blank" rel="noopener">Start the 14-day trial</a>
@@ -478,46 +513,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </figure>
   </div>
 
-  <ul class="grid">
-    <li class="card">
-      <h3 class="card__h">
-        <svg class="card__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="11" fill="#EEEDFE"/>
-          <path d="M7 12.4l3.1 3.2L17 8.8" fill="none" stroke="#4F46B0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span>Your codes, where people look</span>
-      </h3>
-      <p>Every discount code and promotion you are running shows on every page, with its terms and its end date, and a button that drops the code into the cart. It appears when the discount starts and goes when it ends, so there is no banner to rewrite and no shopper meets a code at checkout that stopped working yesterday. Shoppers meet the code while they are still choosing, not only once they reach the cart. Only codes every shopper can use are listed, never a code tied to one customer.</p>
+  <ul class="steps">
+    <li class="step">
+      <p class="step__h"><svg class="face step__face" width="26" height="26" aria-hidden="true" focusable="false"><use href="#face-happy"></use></svg><span>Your codes, where people look</span></p>
+      <div class="step__body"><p>Every discount code and promotion you are running shows on every page, with its terms and its end date, and a button that drops the code into the cart. It appears when the discount starts and goes when it ends, so there is no banner to rewrite and no shopper meets a code at checkout that stopped working yesterday. Only codes every shopper can use are listed, never a code tied to one customer.</p></div>
     </li>
-    <li class="card">
-      <h3 class="card__h">
-        <svg class="card__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="11" fill="#EEEDFE"/>
-          <path d="M7 12.4l3.1 3.2L17 8.8" fill="none" stroke="#4F46B0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span>Proof of life</span>
-      </h3>
-      <p>A first-time visitor can tell in two seconds whether anything happens in your store.</p>
+    <li class="step">
+      <p class="step__h"><svg class="face step__face" width="26" height="26" aria-hidden="true" focusable="false"><use href="#face-happy"></use></svg><span>Proof of life</span></p>
+      <div class="step__body"><p>A first-time visitor can tell in two seconds whether anything happens in your store.</p></div>
     </li>
-    <li class="card">
-      <h3 class="card__h">
-        <svg class="card__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="11" fill="#EEEDFE"/>
-          <path d="M7 12.4l3.1 3.2L17 8.8" fill="none" stroke="#4F46B0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span>A reason to return</span>
-      </h3>
-      <p>Returning customers see what changed since their last visit: the deals running right now, fresh posts and new arrivals, without digging through the catalog.</p>
+    <li class="step">
+      <p class="step__h"><svg class="face step__face" width="26" height="26" aria-hidden="true" focusable="false"><use href="#face-happy"></use></svg><span>A reason to return</span></p>
+      <div class="step__body"><p>Returning customers see what changed since their last visit: the deals running right now, fresh posts and new arrivals, without digging through the catalog.</p></div>
     </li>
-    <li class="card">
-      <h3 class="card__h">
-        <svg class="card__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="11" fill="#EEEDFE"/>
-          <path d="M7 12.4l3.1 3.2L17 8.8" fill="none" stroke="#4F46B0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span>Reaches everyone on site</span>
-      </h3>
-      <p>Email and social reach a slice of your audience. The feed reaches the person already looking at your store.</p>
+    <li class="step">
+      <p class="step__h"><svg class="face step__face" width="26" height="26" aria-hidden="true" focusable="false"><use href="#face-happy"></use></svg><span>Reaches everyone on site</span></p>
+      <div class="step__body"><p>Email and social reach a slice of your audience. The feed reaches the person already looking at your store.</p></div>
     </li>
   </ul>
 
@@ -578,15 +589,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <p class="sub">Four fears, and what the measurements say about each.</p>
 
   <div class="tblwrap" role="region" aria-labelledby="proof" tabindex="0">
-  <table class="tbl">
+  <table class="tbl tbl--prose">
     <thead>
       <tr><th scope="col">The worry</th><th scope="col">What we measured</th><th scope="col">What it means in practice</th></tr>
     </thead>
     <tbody>
-      <tr><td>&#128533; "It will slow my store down"</td><td>17 KB added, and no PageSpeed score lower than the same page without it across 296 runs</td><td>No measured cost to page speed, so nothing for Google or your shoppers to punish</td></tr>
-      <tr><td>&#128533; "The page will jump"</td><td>0 Cumulative Layout Shift in the median run, never above 0.01</td><td>The widget appears without pushing the page around, on a phone as well</td></tr>
-      <tr><td>&#128533; "It will break my theme"</td><td>0 lines of theme code: it is a native app block</td><td>You remove it in one click and nothing is left behind</td></tr>
-      <tr><td>&#128533; "What about GDPR?"</td><td>0 personal data stored, 0 cookies set by the widget</td><td>No extra consent to collect, nothing new in your privacy policy</td></tr>
+      <tr><td><svg class="face" width="24" height="24" aria-hidden="true" focusable="false"><use href="#face-sad"></use></svg>"It will slow my store down"</td><td>17 KB added, and no PageSpeed score lower than the same page without it across 296 runs</td><td><svg class="face" width="24" height="24" aria-hidden="true" focusable="false"><use href="#face-happy"></use></svg>No measured cost to page speed, so nothing for Google or your shoppers to punish</td></tr>
+      <tr><td><svg class="face" width="24" height="24" aria-hidden="true" focusable="false"><use href="#face-sad"></use></svg>"The page will jump"</td><td>0 Cumulative Layout Shift in the median run, never above 0.01</td><td><svg class="face" width="24" height="24" aria-hidden="true" focusable="false"><use href="#face-happy"></use></svg>The widget appears without pushing the page around, on a phone as well</td></tr>
+      <tr><td><svg class="face" width="24" height="24" aria-hidden="true" focusable="false"><use href="#face-sad"></use></svg>"It will break my theme"</td><td>0 lines of theme code: it is a native Shopify app block</td><td><svg class="face" width="24" height="24" aria-hidden="true" focusable="false"><use href="#face-happy"></use></svg>You remove it in one click and nothing is left behind</td></tr>
+      <tr><td><svg class="face" width="24" height="24" aria-hidden="true" focusable="false"><use href="#face-sad"></use></svg>"What about GDPR?"</td><td>0 personal data stored, 0 cookies set by the widget</td><td><svg class="face" width="24" height="24" aria-hidden="true" focusable="false"><use href="#face-happy"></use></svg>No extra consent to collect, nothing new in your privacy policy</td></tr>
     </tbody>
   </table>
   </div>
@@ -598,7 +609,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
   <section id="tutorial" aria-labelledby="tutorial-h">
-  <h2 class="sep-top" id="tutorial-h">Tutorial</h2>
+  <h2 class="sep-top" id="tutorial-h">Watch the whole setup, from install to live store</h2>
   <p class="sub">The whole path on a store that does not have the app yet: installing it, adding the widget to the header, going through the settings on the Free plan and then on Starter, and checking the result on the storefront and on a phone.</p>
   <p><a class="cta__btn" href="https://youtu.be/nH7QiViwzZo" target="_blank" rel="noopener">Watch the tutorial on YouTube</a></p>
   <p class="video__note">The tutorial is not embedded here - the link opens it on YouTube in a new tab. The written version of the same steps is the <a href="#doc">documentation</a> below, section by section.</p>
@@ -606,7 +617,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
   <section id="screens" aria-labelledby="screens-h">
-  <h2 class="sep-top" id="screens-h">Screenshots</h2>
+  <h2 class="sep-top" id="screens-h">See exactly what your shoppers will see</h2>
   <p class="sub">Twelve pictures of the app and of the widget on real storefronts, in three parts: what your customers see, how you set it up, and what the numbers look like afterwards. Every picture opens full size on click, and each one points to the part of the documentation that explains it.</p>
 
   <div class="bleed">
@@ -817,7 +828,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
 
   <section id="doc" class="doc" aria-labelledby="doc-h">
-  <h2 id="doc-h">Documentation</h2>
+  <h2 id="doc-h">Every setting, explained in order</h2>
   <p class="sub">Store Feed shows a "What's new" list on your store: new products, blog posts and active promotions, collected automatically. Every section has a number (for example <strong>6.2</strong>) - if you write to support, you can simply point to it. Troubleshooting lives in the <a href="#faq">FAQ</a> below (section 8). Plain-text copy for reading offline or feeding to an assistant: <a href="/store-feed-new-arrivals/store-feed-help.md">store-feed-help.md</a>.</p>
 
   <nav class="toc toc--cols" aria-labelledby="doctoc-h">
@@ -1866,7 +1877,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
 
   <section id="faq" class="doc" aria-labelledby="faq-h">
-  <h2 id="faq-h">FAQ</h2>
+  <h2 id="faq-h">FAQ: answers before you install</h2>
   <p class="sub">The questions merchants ask first - and, from section 8 on, what to check when something doesn't look right.</p>
 
   <nav class="toc" aria-labelledby="faqtoc-h">
@@ -2084,7 +2095,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
 
   <section id="changelog" aria-labelledby="changelog-h">
-  <h2 class="sep-top" id="changelog-h">Change log</h2>
+  <h2 class="sep-top" id="changelog-h">What changed, and when</h2>
   <p class="sub">Store Feed went live in the Shopify App Store on 7 December 2026. This section lists every released version, newest first, so you can see what changed before anything changes on your store.</p>
 
   <h3 class="shots__h shots__h--first">1.1.0 - 9 December 2026</h3>
@@ -2106,7 +2117,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a class="cta__btn" href="https://apps.shopify.com/store-feed" target="_blank" rel="noopener">Install it on your store</a>
   </div>
 
-  <h2 class="sep-top" id="contact">Contact</h2>
+  <h2 class="sep-top" id="contact">A person answers, within one business day</h2>
   <p>Questions, bug reports, feature requests: <a class="mail" data-u="fhccbeg" data-d="tebjobbfg.cy">support (at) growboost.pl</a> - we reply within 24 hours on business days. If your question is about a documentation section, mention its number (for example 6.2).</p>
 
   <p class="meta">

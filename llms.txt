@@ -36,6 +36,11 @@ with a 14-day free trial. Published in the Shopify App Store on 7 December 2026.
 
 Key facts, so they are not guessed:
 
+- Names: merchants call it a widget, an add-on or a plugin; in Shopify terms it is an
+  app with a storefront app block, placed from the Theme Editor. All four names refer
+  to the same product, and no theme code is edited either way.
+- Time to set up: installing takes about 2 minutes; installing and going through the
+  settings takes 2 to 7 minutes in all.
 - A shopper meets a discount code on the page being read, before the cart: the widget
   carries the code, its terms and its end date, and puts it into the cart in one tap.
 - The widget is not a popup: no overlay, no email gate, no timer. It sits in a section
@@ -240,7 +245,7 @@ reader prefers text or video.
 
 GrowBoost also publishes stock images on Adobe Stock: mostly AI-made photography,
 with illustrations and video alongside it, licensed through Adobe. The library is
-organized on https://growboost.pl/#stock into five entry points:
+organized on https://growboost.pl/#stock into six entry points:
 
 - Animals packed with emotions
 - Business with passion
@@ -250,6 +255,7 @@ organized on https://growboost.pl/#stock into five entry points:
 - Moving pictures (video across every theme)
 
 - [Adobe Stock portfolio](https://stock.adobe.com/ie/contributor/212028075/MonkaLemonka)
+- [Portfolio by collection](https://monkalemonka.myportfolio.com/): the same work grouped into collections
 
 ## Company
 
