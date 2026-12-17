@@ -532,8 +532,8 @@ a.shot__btn { cursor: pointer; }
 /* --- kotwice: kazdy cel skoku schodzi spod przyklejonego paska sekcji.
        Wczesniej regula obejmowala tylko wybrane naglowki, wiec np. #q1
        ladowalo na y=-1, czyli pod paskiem (zmierzone w Chromium). --- */
-[id] { scroll-margin-top: 140px; }
-@media (min-width: 940px) { [id] { scroll-margin-top: 108px; } }
+[id] { scroll-margin-top: 70px; }
+@media (min-width: 940px) { [id] { scroll-margin-top: 78px; } }
 
 /* ===========================================================
    Strona glowna: blog, wideo, stock (2026-10-01)
@@ -641,7 +641,7 @@ a.shot__btn { cursor: pointer; }
 }
 
 /* --- biezaca sekcja w przyklejonym pasku --- */
-.sitenav a[aria-current="true"] {
+.barnav a[aria-current="true"] {
   background: var(--brand-soft); color: var(--brand-dark); font-weight: 600;
 }
 
@@ -784,18 +784,18 @@ a.shot__btn { cursor: pointer; }
 }
 .sitebar .brand { flex: none; }
 .sitebar .brand__name { font-size: 17px; }
-.sitenav {
+.barnav {
   order: 3; flex: 1 1 100%;
   display: flex; gap: 2px; overflow-x: auto;
   scrollbar-width: none; -ms-overflow-style: none;
   padding-bottom: 2px;
 }
-.sitenav::-webkit-scrollbar { display: none; }
-.sitenav a {
+.barnav::-webkit-scrollbar { display: none; }
+.barnav a {
   font-size: 13.5px; font-weight: 500; color: var(--ink-soft);
   padding: 4px 10px; border-radius: 8px; white-space: nowrap;
 }
-.sitenav a:hover, .sitenav a:focus-visible {
+.barnav a:hover, .barnav a:focus-visible {
   background: var(--brand-soft); color: var(--brand-dark); text-decoration: none;
 }
 .sitebar__cta {
@@ -806,11 +806,12 @@ a.shot__btn { cursor: pointer; }
 .sitebar__cta:hover { background: var(--brand-dark); color: #fff; text-decoration: none; }
 @media (min-width: 940px) {
   .sitebar__in { flex-wrap: nowrap; padding: 9px 24px; }
-  .sitenav a { font-size: 14px; padding: 5px 10px; }
-  .sitenav { order: 2; flex: 1 1 auto; justify-content: flex-end; padding-right: 6px; }
+  .barnav a { font-size: 14px; padding: 5px 10px; }
+  .barnav { order: 2; flex: 1 1 auto; justify-content: flex-end; padding-right: 6px; }
   .sitebar__cta { order: 3; margin-left: 0; }
 }
 @media (max-width: 939px) {
+  .barnav { display: none; }
   .sitebar .brand__mark { width: 28px; height: 28px; }
   .sitebar .brand__name { font-size: 16px; }
   .sitebar__cta { padding: 7px 13px; font-size: 13.5px; }
