@@ -1,19 +1,23 @@
-/* Zwijanie sekcji z wyliczeniami po przewinieciu (2026-12-16, poprawki
+/* Zwijanie sekcji z wyliczeniami po przewinieciu (2026-12-16, przepisane
    2026-12-17). Punkt, ktory wyjechal nad gorna czesc ekranu, chowa swoj
    opis, a jego numer zamienia sie w zielona buzke. Przewiniecie w gore
    cofa to.
 
-   Dwie rzeczy, ktore trzeba tu obsluzyc:
+   Dlaczego to nie jest samo przelaczanie klasy:
 
-   1. Zwiniecie skraca strone, wiec wszystko ponizej podjezdza w gore.
+   1. Zwiniecie skraca strone, wiec cala tresc ponizej podjezdza w gore.
       Przy zwyklym przewijaniu przesuwamy o te sama wysokosc przewiniecie,
-      zeby widok stal w miejscu.
-   2. Skok po kotwicy (klikniecie w menu) jedzie plynnie przez strone.
-      Gdyby po drodze zwijac punkty, kompensacja bilaby sie z animacja
-      przewijania: strona pelzla przez sekcje z buzkami, zamiast dojechac
-      do celu (zgloszone 2026-12-17). Dlatego na czas skoku zwijanie jest
-      wstrzymane, a po zatrzymaniu sie strony stany sa ustawiane naraz,
-      bez kompensacji, i widok jest dociagany do celu kotwicy.
+      zeby to, co czytelnik ma przed oczami, stalo w miejscu.
+   2. Przy skoku po kotwicy ta kompensacja jest szkodliwa: przegladarka
+      ustawia cel pod paskiem, a potem punkty wyzej zwijaja sie i widok
+      ucieka (zmierzone 2026-12-17: cel 305 px za nisko, dokladnie tyle,
+      ile zwinelo sie wyzej). Dlatego skok obslugujemy sami, w calosci
+      w jednym kroku: przewiniecie do celu, ustawienie stanow bez
+      kompensacji, dociagniecie do celu. Przegladarka maluje dopiero po
+      calym kroku, wiec nie widac zadnego przeskoku.
+
+   Strona nie ma plynnego przewijania (patrz assets/site.css), wiec skok
+   jest natychmiastowy i nie ma czego przerywac.
 
    Bez JavaScriptu i bez IntersectionObserver wszystko zostaje rozwiniete. */
 (function () {
@@ -21,80 +25,72 @@
   var steps = document.querySelectorAll('.step');
   if (!steps.length) return;
 
-  var LINE = 0.26;          /* linia zwijania: 26% wysokosci okna */
-  var jumping = false, target = null, timer = null, guard = null;
+  var LINE = 0.26;        /* linia zwijania: 26% wysokosci okna */
+  var jumping = false;
 
   function isAbove(el) {
     return el.getBoundingClientRect().bottom <= window.innerHeight * LINE;
   }
 
-  /* ustawienie stanow naraz, bez przesuwania przewiniecia */
   function paintAll() {
     for (var i = 0; i < steps.length; i++) {
       steps[i].classList.toggle('is-done', isAbove(steps[i]));
     }
   }
 
-  /* pojedyncza zmiana przy zwyklym przewijaniu, z kompensacja wysokosci */
   function setDone(el, done) {
     if (el.classList.contains('is-done') === done) return;
     var before = el.getBoundingClientRect().height;
     el.classList.toggle('is-done', done);
+    if (jumping) return;
     var delta = el.getBoundingClientRect().height - before;
     if (!delta) return;
     try { window.scrollBy({ top: delta, left: 0, behavior: 'instant' }); }
     catch (e) { window.scrollBy(0, delta); }
   }
 
-  function settle() {
-    clearInterval(timer); clearTimeout(guard);
-    jumping = false;
-    paintAll();
-    if (target) {
-      try { target.scrollIntoView({ block: 'start', behavior: 'instant' }); }
-      catch (e) { target.scrollIntoView(true); }
-      target = null;
-    }
-  }
-
-  /* czekamy, az strona przestanie sie przewijac (0,24 s bez zmiany) */
-  function startJump(el) {
-    target = el || null;
+  function goTo(el) {
     jumping = true;
-    clearInterval(timer); clearTimeout(guard);
-    var last = -1, same = 0;
-    timer = setInterval(function () {
-      var y = window.pageYOffset;
-      if (y === last) { if (++same >= 3) { settle(); } }
-      else { same = 0; last = y; }
-    }, 80);
-    guard = setTimeout(settle, 3000);
+    try { el.scrollIntoView({ block: 'start', behavior: 'instant' }); }
+    catch (e) { el.scrollIntoView(true); }
+    paintAll();
+    try { el.scrollIntoView({ block: 'start', behavior: 'instant' }); }
+    catch (e) { el.scrollIntoView(true); }
+    jumping = false;
   }
 
   document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;
     var href = a.getAttribute('href') || '';
     var hash = href.indexOf('#');
     if (hash < 0) return;
     var path = href.slice(0, hash);
-    if (path && path !== location.pathname) return;   /* link na inna strone */
+    if (path && path !== location.pathname) return;      /* odnosnik na inna strone */
     var id = href.slice(hash + 1);
-    if (id) startJump(document.getElementById(id));
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    goTo(el);
+    /* adres w pasku i przycisk wstecz jak przy zwyklym kliknieciu */
+    if (window.history && history.pushState) { history.pushState(null, '', '#' + id); }
+    else { location.hash = id; }
+    /* czytnik ekranu i klawiatura: dalsza nawigacja rusza od celu */
+    if (!el.hasAttribute('tabindex')) { el.setAttribute('tabindex', '-1'); }
+    try { el.focus({ preventScroll: true }); } catch (err) { /* starsze przegladarki */ }
   }, true);
 
-  window.addEventListener('hashchange', function () {
-    startJump(location.hash ? document.getElementById(location.hash.slice(1)) : null);
-  });
-
-  /* wlasne przewiniecie w trakcie skoku: nie dociagamy juz do celu */
-  ['wheel', 'touchstart', 'keydown'].forEach(function (ev) {
-    window.addEventListener(ev, function () { if (jumping) target = null; }, { passive: true });
-  });
+  function fromHash() {
+    var el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el) goTo(el); else paintAll();
+  }
+  window.addEventListener('hashchange', fromHash);
+  window.addEventListener('popstate', fromHash);
+  if (location.hash) { setTimeout(fromHash, 0); }
 
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
-      if (jumping) return;
       entries.forEach(function (e) {
         var line = e.rootBounds ? e.rootBounds.top : 0;
         setDone(e.target, !e.isIntersecting && e.boundingClientRect.bottom <= line);
