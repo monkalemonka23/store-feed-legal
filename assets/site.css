@@ -191,8 +191,16 @@ h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
   .cd__num { font-size: 23px; }
 }
 
-/* --- przewijanie do formularza --- */
-html { scroll-behavior: smooth; }
+/* Zakotwiczenie przewijania Chrome wylaczone: przy zwijaniu punktow
+   przegladarka sama przesuwa przewiniecie, a robi to tez assets/steps.js
+   - jedno bilo sie z drugim. Zostaje jedna kompensacja, nasza, taka sama
+   przy przewijaniu i przy skoku po kotwicy (2026-12-17). */
+body { overflow-anchor: none; }
+
+/* Plynne przewijanie zdjete 2026-12-17: skok po kotwicy jechal przez
+   sekcje ze zwijanymi punktami, a ich zwijanie przesuwa przewiniecie,
+   wiec jedno bilo sie z drugim. Skok natychmiastowy nie ma tego
+   problemu i nie wymaga zadnej obslugi w JavaScripcie. */
 
 .cta {
   display: flex; align-items: center; justify-content: space-between;
@@ -238,8 +246,6 @@ html { scroll-behavior: smooth; }
 @media (max-width: 560px) {
   .ctarow .cta__btn, .cta__ghost { width: 100%; text-align: center; }
 }
-
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* ===========================================================
    Struktura wielu projektow (2026-09-30)
