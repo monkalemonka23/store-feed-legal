@@ -69,6 +69,30 @@
     }
   }
 
+  /* ---------- film wczytywany dopiero przy dojsciu do niego ----------
+     loading="lazy" nie wystarcza: przegladarka sama decyduje, jak daleko
+     przed ekranem zaczac pobieranie, i przy szybkim laczu pobierala
+     odtwarzacz (1,2 MB) od razu. Tutaj ramka powstaje, gdy miejsce filmu
+     zbliza sie do ekranu. Bez JavaScriptu dziala <noscript> w HTML. */
+  Array.prototype.forEach.call(document.querySelectorAll('.video[data-video]'), function (box) {
+    function load() {
+      if (box.querySelector('iframe')) { return; }
+      var f = document.createElement('iframe');
+      f.src = box.getAttribute('data-video');
+      f.title = box.getAttribute('data-video-title') || '';
+      f.loading = 'lazy';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.allowFullscreen = true;
+      box.appendChild(f);
+    }
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { io.disconnect(); load(); }
+    }, { rootMargin: '400px 0px' });
+    io.observe(box);
+  });
+
   /* ---------- reveal on scroll ---------- */
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var items = document.querySelectorAll('.reveal');
