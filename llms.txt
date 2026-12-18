@@ -9,7 +9,10 @@ One project is published so far. Every project has a single page that carries it
 overview, video, screenshots, documentation, FAQ and change log under one URL, with
 the sections addressable by fragment (#video, #doc, #faq, #changelog).
 
-## Store Feed: New Arrivals
+## Store Feed: Discount Codes
+
+Named "Store Feed: New Arrivals" until December 2026; the same app, renamed in the
+Shopify App Store. Its page keeps the address https://growboost.pl/store-feed-new-arrivals/
 
 For Shopify stores that publish something most weeks - a product, a post,
 a discount - and want it announced on every page without editing the theme.
