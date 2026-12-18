@@ -180,7 +180,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <p>
       Store Feed stores only daily counts of widget views and clicks per device type, and on the
-      Starter plan also per widget title, starting state (open or folded) and number of entries, to
+      Starter plan also per widget title, starting state (open or folded), number of entries, where
+      the widget sits on the page and how often shoppers closed it, to
       show you which widget setup works best. It does not
       store shoppers' IP addresses or any personal data. The widget sends these counts only when the
       shopper allows analytics in your store's customer privacy settings (Shopify Customer Privacy
@@ -206,6 +207,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <tr><td><code>read_themes</code></td><td>Checks which sections of your theme carry the widget, so the app can show where it is added or hidden.</td></tr>
         <tr><td><code>read_rollouts</code></td><td>Reads Shopify discount rollouts, so the widget only promotes discounts that every shopper gets.</td></tr>
         <tr><td><code>write_app_proxy</code></td><td>Lets the widget send view and click counts through your store's own address, signed by Shopify.</td></tr>
+        <tr><td><code>read_markets</code> (optional)</td><td>Reads your markets and the countries in them, so a discount limited to some markets is shown only to shoppers in those markets. Requested only when you turn on <strong>Allow market discounts</strong> in the app.</td></tr>
+        <tr><td><code>write_market_metafields</code> (optional)</td><td>Saves on each market the list of market discounts the widget may show there. Nothing else in your markets is changed. Requested together with the permission above.</td></tr>
       </tbody>
     </table>
     </div>
