@@ -100,6 +100,14 @@ Key facts, so they are not guessed:
   "Viewing", or "Reward from this page" for the reward side of a buy X get Y offer.
 - Product and blog images in the feed are 64 by 64 px.
 - Entries are read across the rows, newest first from the left.
+- There is no per-page switch: every copy of the widget shows the same list and
+  the same settings. A widget placed in the header or footer belongs to the whole
+  theme, so it appears on every page, and hiding it in the theme editor while
+  editing one page hides it on every page - that is how Shopify headers and
+  footers work, not a setting in the app. To keep it off chosen pages, make a
+  separate theme template without the widget and choose it under Theme template
+  for those products, collections or pages; to leave out only discount codes,
+  turn off promotions in Content.
 - The recommended placement is the header. After a shopper opens an entry, the widget
   on the next page starts folded to its title bar when it sits in the top half of the
   screen.
