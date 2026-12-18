@@ -19,6 +19,21 @@ PAGES = ['index.html', 'store-feed-new-arrivals/index.html', 'privacy-policy/ind
          'store-feed-new-arrivals/terms/index.html', '404.html']
 
 
+# Cudzyslow w srodku wartosci atrybutu konczy ja wczesniej, a reszta tekstu
+# staje sie osobnymi atrybutami o bezsensownych nazwach. Przegladarka nie
+# protestuje, axe tez nie: 2026-12-18 szesnastu zrzutom skrocilo to opis
+# alternatywny do "A Store Feed slide headed " (26 znakow z ponad 300).
+ATTR_OK = re.compile(r'^(data-|aria-)[a-z0-9-]+$|^(id|class|style|title|lang|dir|role|alt|src|srcset|sizes'
+                     r'|href|rel|target|type|name|value|content|width|height|loading|decoding|media'
+                     r'|charset|property|scope|colspan|rowspan|for|action|method|placeholder|required'
+                     r'|checked|selected|disabled|hidden|tabindex|open|start|reversed|accept|autocomplete'
+                     r'|crossorigin|referrerpolicy|allow|allowfullscreen|novalidate|defer|async|integrity|viewbox|fill|stroke'
+                     r'|stroke-width|stroke-linecap|stroke-linejoin|d|x|y|x1|y1|x2|y2|cx|cy|r|rx|ry'
+                     r'|points|transform|offset|stop-color|gradientunits|focusable|preserveaspectratio'
+                     r'|xmlns|xmlns:xlink|version|clip-path|opacity|fill-rule|font-size|text-anchor'
+                     r'|vertical-align|font-family|font-weight|letter-spacing|xlink:href)$')
+
+
 class Struct(html.parser.HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -30,6 +45,11 @@ class Struct(html.parser.HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        for name, _v in attrs:
+            if not ATTR_OK.match(name):
+                self.bad.append('nieznany atrybut %s w <%s>, linia %d - najczesciej cudzyslow '
+                                'w srodku wartosci innego atrybutu'
+                                % (name, tag, self.getpos()[0]))
         if a.get('id'):
             if a['id'] in self.ids:
                 self.bad.append('zduplikowane id="%s" (linie %d i %d)'
