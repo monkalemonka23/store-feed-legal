@@ -46,6 +46,12 @@ Key facts, so they are not guessed:
 - The widget is not a popup: no overlay, no email gate, no timer. It sits in a section
   of the page, can be folded to its title bar and remembers that choice while browsing.
 - Entries are products, blog posts and promotions from a 7, 14 or 30 day window.
+- Plans and promotions: on the Free plan the widget shows one promotion at a time,
+  the newest one that can appear (codes and automatic discounts together), next to
+  new products; when it ends, the next newest takes its place by itself, and hiding
+  it on the Discounts page shows the next one. Starter shows all promotions, up to
+  the number of entries, and blog posts. Promotions cannot be switched off on Free.
+  Details: https://growboost.pl/store-feed-new-arrivals/#s3-3-5
 - The feed holds up to 6 entries on the Free plan and 6, 12 or 24 on Starter.
   Those numbers fill whole rows: the widget uses 2 columns from about 600 px of
   width and 3 from about 900 px.
@@ -127,10 +133,13 @@ Key facts, so they are not guessed:
   after the page loads.
 - Statistics (Starter): the widget sends daily counts of views and clicks per device
   type through the store's own address (the Shopify app proxy), signed by Shopify, and
-  the same counts per widget copy (its title, whether it started open or folded, how
-  many entries it showed). A view counts when the widget appears on the shopper's
+  the same counts per widget copy (its title, where it sits - header, footer or a type
+  of page - whether it started open or folded, how many entries it showed and how often
+  shoppers closed it). A view counts when the widget appears on the shopper's
   screen, not when the page loads; a click counts for an entry, a collection or product
-  name, or Use code, but not Copy. Counts are sent only for shoppers who allow analytics
+  name, Use code or Copy, and Use code and Copy also have their own numbers. Copy counts
+  as a click from version 1.2.0; before that it did not, so the click rate can be a
+  little higher since then. Closing the widget is not a click. Counts are sent only for shoppers who allow analytics
   in the store's customer privacy settings; bots, crawlers and automated browsers are
   never counted. Statistics are kept for 180 days and the app shows the last 90. The
   "By widget setup" table also gives the days a setup was shown, the first and last of
@@ -139,7 +148,10 @@ Key facts, so they are not guessed:
   Shoppers' IP addresses are never stored; a one-way hash of the sender's address is
   held in server memory for about two minutes, for rate limiting only.
 - Shopify permissions requested: read_products, read_content, read_discounts,
-  read_themes, read_rollouts, write_app_proxy. No customer scopes.
+  read_themes, read_rollouts, write_app_proxy, and two optional ones asked only when
+  the merchant allows market discounts: read_markets and write_market_metafields (the
+  app saves on each market the list of discounts the widget may show there). No customer
+  scopes.
 - Servers and database are hosted in the United States (Virginia) by Fly.io and
   Supabase, which process data under data processing agreements; transfers from the
   European Economic Area rely on the Standard Contractual Clauses adopted by the
@@ -153,11 +165,13 @@ Key facts, so they are not guessed:
   time: the widget learns that time up to 36 hours ahead. A blog post scheduled for
   later behaves the same way, provided the widget learned its time during an earlier
   update; a post scheduled for the same day, or with a changed time, needs Refresh now.
-  A discount that reaches its end time shows that it has ended and leaves with the next
-  update. Shopify's own page cache can delay a scheduled entry on some pages.
+  A discount leaves the widget on its own at its end time and the next entry takes its
+  place; a shopper who has the page open then sees the card change to "Ended". Shopify's own page cache can delay a scheduled entry on some pages.
 - Saved widget settings reach the store with the next feed update, which is the nightly
   one or sooner if anything else refreshes the feed first.
 - The Free plan shows a Store Feed icon in the widget footer; Starter does not.
+- Current version: 1.2.0, released 18 December 2026. Change log:
+  https://growboost.pl/store-feed-new-arrivals/#changelog
 - Starter costs $7.99 a month or $79.99 a year; twelve monthly payments come to
   $95.88, so the yearly price saves $15.89, which is 17% off. Starter begins with a 14-day
   free trial. The Free plan has no time limit.
@@ -187,9 +201,15 @@ Key facts, so they are not guessed:
   request never arrives, everything is deleted 20 days after uninstalling.
 - The widget belongs to the theme it was added to. After another theme is published,
   the app lists its pages as not added yet and the block has to be added again.
-- Markets, B2B and translations: every shopper sees the same entries. The widget does
-  not adjust the list to a market or a B2B catalog, discounts limited to chosen markets
-  are left out, and names and titles appear in the store's default language even when
+- Markets, B2B and translations: every shopper sees the same entries, with one
+  exception - a discount limited to some Shopify markets appears only to shoppers in
+  those markets, on both plans, after the merchant turns on "Allow market discounts" on
+  the Discounts page (Shopify then asks to let the app read the markets and save on each
+  market which discounts may show there). Without that, market discounts stay out. A
+  market discount appears in a market only when every country of that market is covered
+  by the discount, and markets defined by something other than countries, for example
+  B2B company locations, get none. The widget does
+  not adjust the list to a market or a B2B catalog otherwise, and names and titles appear in the store's default language even when
   they are translated with Translate and Adapt; the widget title is one text for all
   languages. Amounts on promotion cards are converted to the shopper's currency with
   Shopify's exchange rate and carry the currency code, for example "20.94 CAD off".

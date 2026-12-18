@@ -19,7 +19,10 @@ simply point to it.
 | Free trial | not applicable | 14 days |
 | New products | Yes | Yes |
 | Blog posts | No | Yes |
-| Promotions and discount codes | No | Yes |
+| Promotions and discount codes | One at a time, the newest (3.3.5) | All, up to the number of entries |
+| Hide a discount from the widget (Discounts page) | Yes | Yes |
+| Choose which discount codes appear | No | Yes |
+| Discounts for specific markets, shown in their markets | Yes | Yes |
 | Number of entries in the widget | up to 6 | 6, 12 or 24 |
 | Time window (last 7, 14 or 30 days) | Yes | Yes |
 | Widget title | Yes | Yes |
@@ -227,11 +230,14 @@ nightly update, or at the time it knew before.
 
 See also: 3.7 Choosing what to include (Starter)
 
-### 3.3 Promotions (Starter)
+### 3.3 Promotions
 
-Starter only. Four parts: which promotions appear (3.3.1), what a
-promotion card shows (3.3.2), the **Use code** and **Copy** buttons (3.3.3)
-and tips for naming discounts in Shopify (3.3.4).
+Both plans. On Free the widget shows one promotion at a time, the newest
+(3.3.5); Starter shows all of them, up to the number of entries. Six parts:
+which promotions appear (3.3.1), what a promotion card shows (3.3.2), the
+**Use code** and **Copy** buttons (3.3.3), tips for naming discounts in
+Shopify (3.3.4), one promotion at a time on Free (3.3.5) and discounts for
+specific markets (3.3.6).
 
 #### 3.3.1 Which promotions appear
 
@@ -243,12 +249,17 @@ and tips for naming discounts in Shopify (3.3.4).
 - **Automatic discounts** appear automatically when they apply to all
   customers. An automatic discount for selected customers only (a customer
   segment or a list of customers) doesn't appear.
-- **Discounts for specific markets** (for example only Canada) don't
-  appear, also with the tag `public`: the widget shows the same list in
-  every market (10).
+- **Discounts for specific markets** (for example only Canada) appear only
+  to shoppers in those markets, after you allow market discounts on the
+  **Discounts** page (3.3.6). Until then they don't appear.
 - **Discount codes** appear when they are **available to all customers**, or
   when you add the tag `public` to a code that is limited to some customers.
   A tagged code is shown to everyone who sees the widget.
+- **Show all public discount codes** (Starter; Content, under Promotions,
+  on by default): on, every code above appears, except the ones you hide on the
+  **Discounts** page (13). Off, only the codes you turn on there with
+  **Show in widget** appear. Automatic discounts appear either way, unless
+  you hide them.
 - Products that are sold out are not listed in a promotion. If nothing in a
   promotion can be bought any more, the promotion is not shown.
 - Shopify Rollouts: only discounts that every shopper gets appear (3.8).
@@ -414,13 +425,56 @@ The widget shows your discount names on cards. Tips:
   works better than "EARLYACCESS15". The code is never shortened on the
   card.
 
+#### 3.3.5 Free plan: one promotion at a time
+
+On Free the widget shows one promotion at a time: the newest one that can
+appear (3.3.1), codes and automatic discounts together. There is nothing to
+set up.
+
+- "Newest" means the one that started last. A scheduled promotion takes
+  over on its own at its start time.
+- When the newest one ends, the widget shows the next newest that is still
+  running, on its own.
+- To show a different one, hide the newer one on the **Discounts** page
+  (13). A hidden promotion doesn't count as the newest.
+- The promotion is one of the 6 entries on Free. Promotions can't be turned
+  off on Free; hide them on the **Discounts** page instead.
+- If the newest promotion is limited to some markets (3.3.6), shoppers in
+  other markets see no promotion until it ends or you hide it.
+- With Starter the widget shows all your promotions, up to the number of
+  entries, and you can choose which codes appear (3.3.1).
+
+#### 3.3.6 Discounts for specific markets
+
+A discount limited to some markets (for example only Canada) can appear in
+the widget only for shoppers in those markets. Both plans.
+
+1. Open **Discounts** in the app menu. When you have such discounts, a box
+   at the top offers **Allow market discounts**.
+2. Click it and accept in the Shopify window. Shopify asks you to let Store
+   Feed read your markets and save a list of discounts on each market.
+3. The widget updates right away. On the **Discounts** page such a discount
+   shows **In widget** with "Only shoppers in those markets see it".
+
+How Store Feed decides:
+
+- A market discount appears in a market only when every country of that
+  market is in one of the discount's markets. For example a discount for
+  Europe appears for shoppers in a Poland market too, but a discount for
+  Poland doesn't appear for the whole Europe market, because shoppers there
+  from other countries couldn't use it.
+- Markets defined by something other than countries (for example B2B
+  company locations or a retail location) get no market discounts.
+- Without this access, market discounts stay out of the widget, as before.
+
 ### 3.4 When there are more updates than places
 
 The number of entries is set in **Max entries**: 6, 12 or 24 (Free: 6).
 These numbers fill whole rows in both the 2- and 3-column layout. The
 widget uses 2 columns from about 600 px of width and 3 from about 900 px.
 
-1. Promotions are picked first, then blog posts, then products.
+1. Promotions are picked first (on Free: the one newest promotion, 3.3.5),
+   then blog posts, then products.
 2. Within each kind, the newest are picked.
 3. Promotions that started before the time window come last: they fill only
    the places that are still free.
@@ -479,9 +533,7 @@ Your saved choices are shown as soon as the app opens. A collection or blog
 you have since deleted from your store is marked **Removed from store**, so
 you can untick it.
 
-### 3.8 Discounts in Shopify Rollouts (Starter)
-
-Starter only (promotions are part of Starter, 3.3).
+### 3.8 Discounts in Shopify Rollouts
 
 A Shopify **Rollout** can turn a discount on or off, and it can do that for
 only a share of your traffic as a test.
@@ -696,11 +748,13 @@ and every change to the discount updates it. The same goes for a blog post
 scheduled for later (3.2). When the list is full, the new entry takes the
 place of the entry that would be left out anyway (3.4).
 
-A discount that reaches its end time shows that it has ended and leaves the
-widget with the next update: the nightly one, or **Refresh now** (6.2).
+A discount leaves the widget on its own at its end time, and the next entry
+takes its place. A shopper who has the page open at that moment sees the
+card change to "Ended".
 
 Shopify sometimes serves a page from its own cache, so on some pages a
-scheduled entry can appear a little later than its start time.
+scheduled entry can appear, or an ended discount leave, a little later than
+its time.
 
 ### 6.2 Updating now
 
@@ -728,8 +782,9 @@ later on some pages.
 Open the Store Feed app once after the change. The widget then updates to the
 new plan by itself.
 
-On the Free plan, blog posts and promotions leave the widget, it shows up to
-6 products, and Starter-only settings use the Free defaults (1.1). The widget
+On the Free plan, blog posts leave the widget, it shows one promotion at a
+time, the newest (3.3.5), and up to 6 entries, and Starter-only settings use
+the Free defaults (1.1). The widget
 stops counting views and clicks. Statistics collected on Starter are kept for
 180 days; when you return to Starter, the app shows them again (the last 90
 days, 7).
@@ -744,9 +799,12 @@ What the numbers in the app mean:
 
 - **Views** ("pages where shoppers saw the widget"): on how many pages
   shoppers saw the widget on their screen.
-- **Clicks** ("clicks on entries and Use code"): how many times shoppers
-  clicked an entry, a collection or product name on a promotion card, or
-  **Use code**. **Copy** is not counted.
+- **Clicks** ("clicks on entries, Use code and Copy"): how many times
+  shoppers clicked an entry, a collection or product name on a promotion
+  card, **Use code** or **Copy**. **Copy** counts as a click since the
+  update that added the **Use code** and **Copy** numbers (below); before
+  that it wasn't counted, so the click rate can be a little higher since
+  then.
 - **CTR** ("clicks / views"): clicks divided by views. For example, 5%
   means 5 clicks for every 100 views.
 - **By device**: the same numbers for desktop, tablet and mobile, for the
@@ -758,19 +816,28 @@ What the numbers in the app mean:
   **Tablet** above the table to see the split for one device. Clicks from
   before this report was added have no type and show as **Before this
   report**, so the rows always add up to the clicks above.
+  Under the table, **Code buttons on promotion cards** shows how many times
+  shoppers clicked **Use code** and **Copy**, for the same device. Counted
+  from the update that added them; earlier presses are not split.
 - **By widget setup**: each copy of the widget on its own. The first
-  column shows the title it showed and, under it, whether it started open
-  or folded to its title bar, how many entries it showed, on how many days
-  it had at least one view or click in the chosen period, and the first
-  and last of those days, for example "Open · 24 e · 8 days · Nov 2 -
-  Nov 19" (e: entries). Change the title or the number of entries and
+  column shows the title it showed and, under it, where it sits (**Header**,
+  **Footer** or the type of page, for example **Product pages**), whether
+  it started open or folded to its title bar, how many entries it showed,
+  on how many days it had at least one view or click in the chosen period,
+  the first and last of those days, and how many times shoppers closed it
+  with its X button, with the share of its views, for example "Header ·
+  Open · 24 e · 8 days · Nov 2 - Nov 19 · Closed 12 (1.5%)" (e: entries).
+  The same widget in two places shows as two rows. Place and closes are
+  counted from the update that added them; older rows show **Place not
+  recorded** and no closes. Change the title or the number of entries and
   compare the CTR before and after. **Active** marks the setup your store
   shows now (from the last **Refresh now** or nightly update). Click
   **Widget setup**, **Views**, **Clicks** or **CTR** to sort the table; it
   shows 10 setups per page.
 - **Export CSV**: next to the period buttons, the day-by-day numbers for the
-  chosen period (views and clicks, also by device and by entry type); next to **By widget
-  setup**, all setups of that period. The files open in Excel, Numbers and
+  chosen period (views and clicks, also by device and by entry type, and the
+  **Use code** and **Copy** buttons); next to **By widget
+  setup**, all setups of that period, with their place and closes. The files open in Excel, Numbers and
   Google Sheets.
 
 How they are counted:
@@ -782,9 +849,12 @@ How they are counted:
   A page with the widget in the header and another on the home page counts
   as one view, not two. A widget folded to its title bar counts too.
 - **Every click counts once**, in whichever copy it happens: an entry, a
-  collection or product name on a promotion card, or **Use code**.
-  **Copy** is not counted. A click on a promotion card counts for that
-  promotion's type: with a code or automatic.
+  collection or product name on a promotion card, **Use code** or **Copy**.
+  **Use code** and **Copy** also have their own numbers under **Clicks by
+  entry type**. A click on a promotion card counts for that promotion's
+  type: with a code or automatic.
+- **A close counts when a shopper closes the widget with its X button**,
+  in the copy they close. Closing is not a click and does not change CTR.
 - Views, clicks and click rate at the top count the whole store together.
   **By widget setup** counts each copy separately, so a page with two
   copies adds a view to each, and its views can add up to more than the
@@ -831,9 +901,11 @@ address.
 4. There are enough places. Promotions and blog posts are picked first (3.4).
 5. Click **Refresh now** (6.2).
 
-### 8.3 A discount code is missing (Starter)
+### 8.3 A discount code is missing
 
-Promotions and discount codes appear only on the Starter plan (1.1).
+On Free the widget shows one promotion at a time, the newest (3.3.5). The
+**Discounts** page (13) says for each discount whether the widget shows it
+and why.
 
 1. The discount is active. If it started before the time window, it shows only
    when there are free places left (3.4).
@@ -841,7 +913,9 @@ Promotions and discount codes appear only on the Starter plan (1.1).
 3. At least one of its products can still be bought (3.3.1).
 4. If a Shopify Rollout gives it to only part of your traffic, it waits until
    the rollout reaches everyone (3.8).
-5. Click **Refresh now** (6.2).
+5. If it is limited to some markets, allow market discounts on the
+   **Discounts** page (3.3.6). Shoppers outside its markets don't see it.
+6. Click **Refresh now** (6.2).
 
 ### 8.4 The background color doesn't match
 
@@ -878,6 +952,30 @@ own section (2.3).
 
 Your theme does not support app sections (2.2).
 
+### 8.8 I don't want the widget (or its discount codes) on some pages
+
+Store Feed has no per-page switch: every widget shows the same list, with
+the same settings (2.4). To keep it off chosen pages, use a separate
+template without the widget for those pages:
+
+1. In Shopify go to **Online Store > Themes > Customize**.
+2. In the page selector at the top, pick the page type (for example
+   **Products**) and choose **Create template**. Base it on the default
+   template and give it a name, for example "no-feed".
+3. In the new template, remove the Store Feed section or block (or don't
+   add it). Save.
+4. Open each product (or collection, or page) that should not show the
+   widget and, under **Theme template**, choose the new template. Save.
+
+This works for a widget placed on the page itself (2.3). A widget in the
+header or footer belongs to the whole theme, not to a template, so it shows
+on every page, and hiding it there while you edit one page hides it on
+every page too. If you need it only on some pages, place it on those pages
+instead of in the header. To leave out only the discount codes, turn off
+promotions in **Content** on the main page (Starter): this applies to every
+widget. On Free promotions can't be turned off; hide a promotion on the
+**Discounts** page instead (13).
+
 ---
 
 ## 9. Privacy, speed, accessibility and search engines
@@ -885,12 +983,16 @@ Your theme does not support app sections (2.2).
 ### 9.1 What the app reads and stores
 
 Store Feed reads your products, blog articles, discounts and discount
-rollouts, and which sections of your theme carry the widget. It requests no
+rollouts, and which sections of your theme carry the widget. If you allow
+market discounts (3.3.6), it also reads your markets and their countries
+and saves on each market the list of market discounts the widget may show
+there. It requests no
 customer permissions and stores no personal data about your shoppers. It
 stores your store's address, the access Shopify gives the app, your widget
 settings, the current feed, daily totals of views and clicks per device
 type, and on Starter the same totals per widget title, starting state
-(open or folded) and number of entries (7). Why the install screen mentions blog contributors: Shopify grants access to
+(open or folded), number of entries, place on the page and number of
+closes (7). Why the install screen mentions blog contributors: Shopify grants access to
 blog content at the level of the whole blog, and that area also covers
 comments on posts. A comment carries its author's e-mail address, IP address,
 browser and operating system, so the install screen lists them among the data
@@ -976,7 +1078,8 @@ structured data (schema.org ItemList).
   sections.
 - It does not run A/B tests and does not pick different entries for
   different shoppers. Every shopper sees the same entries, chosen the same
-  way. What can differ for one shopper: an entry is skipped when they are
+  way. What can differ for one shopper: a discount for specific markets
+  shows only in those markets (3.3.6), an entry is skipped when they are
   already on its page (3.5), a promotion they already have in their cart
   moves to the end of the list (3.4), and the notes about their own cart and
   the **Viewing** mark (3.5).
@@ -987,10 +1090,10 @@ structured data (schema.org ItemList).
   (4.3b). Names and titles are shown in your store's default language, also
   when you translated them with Translate & Adapt, and the widget title is
   one text for all languages.
-- It does not adjust the list to Shopify Markets or B2B catalogs: shoppers
-  in every market see the same entries, so discounts set for specific
-  markets are left out (3.3.1). Amounts on promotion cards are
-  converted to the shopper's currency (3.3.2).
+- It does not adjust the list to B2B catalogs, and apart from discounts for
+  specific markets (shown only in their markets once you allow it, 3.3.6),
+  shoppers in every market see the same entries. Amounts on promotion cards
+  are converted to the shopper's currency (3.3.2).
 - It does not work on headless storefronts (Hydrogen or your own
   front end): the widget is a block for Online Store themes.
 - It does not change your theme's code. Removing the block, or the app,
@@ -1030,8 +1133,8 @@ For example 20 products and 5,000 visits a month:
   links straight to the product, post or collection. Discount codes can be
   added to the cart with one tap (3.3.3).
 - With few new products, the list can be short or empty. Choose the
-  30-day window (3.6), and add blog posts and promotions (Starter) to keep
-  it full.
+  30-day window (3.6), and add blog posts and all your promotions
+  (Starter) to keep it full.
 - Try it for free: the Free plan has no time limit, and Starter starts
   with a 14-day free trial (1.1). With Starter, the statistics (7) show
   how many shoppers click the entries.
@@ -1114,18 +1217,30 @@ All plans. Open **Discounts** in the app menu.
   by its combination settings in Shopify. Each name opens that discount in
   Shopify. A warning shows when two product discounts can stack on the same
   products.
-- **Used**: how many times the discount was used. Shopify updates this
-  number with a delay.
+- **Used** and **Limit**: how many times the discount was used (Shopify
+  updates this number with a delay) and its usage limit, when it has one.
+- **Warnings** (one yellow box per discount): a code with no end date and
+  no usage limit (once shared, for example on coupon sites, it works for
+  anyone with no end; add an end date or a limit in Shopify); a code
+  created by another app (such codes are often meant for one group of
+  customers, such as an email list or a loyalty program; if your widget
+  shows it, every shopper sees it); two product discounts that can stack.
 - **For selected customers** or **For customer segments**: the discount is
   limited to some customers. Store Feed doesn't read which customers.
 - **Filters**: status (active, scheduled, expired), type (codes, automatic,
   from apps) and combining.
 - **Edit in Shopify** opens the discount in Shopify. Store Feed only reads
   your discounts: it never creates, changes or ends them (10).
-- **Widget** (Starter): whether your widget shows the discount, why, and
+- **Widget**: whether your widget shows the discount, why, and
   what you can do. For example, a code for selected customers shows only
-  with the tag "public" (3.3); a scheduled discount is added on its own
-  about a day and a half before it starts; an expired one is no longer
-  shown. **Hide from widget** and **Show in widget** update the widget right
-  away; a hidden discount shows **Hidden in Store Feed**, whoever on your
-  team hid it. On Free the widget shows products only.
+  with the tag "public" (3.3); a scheduled discount shows on its own from
+  its start time and leaves it on its own at its end time (6.1). **Hide from widget** and
+  **Show in widget** update the widget right away; a hidden discount shows
+  **Hidden in Store Feed**, whoever on your team hid it. With **Show all
+  public discount codes** off (3.3.1), **Show in widget** is how you pick
+  the codes for the widget (Starter). On Free the widget shows one
+  promotion at a time, the newest (3.3.5): **Next in widget** marks the one
+  that takes its place when it ends, and hiding the newest one moves the
+  next one up.
+- **Allow market discounts**: shown when you have discounts limited to some
+  markets and haven't allowed them yet (3.3.6).
