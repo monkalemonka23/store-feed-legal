@@ -50,7 +50,7 @@ FAQ = [
   "Yes. The widget is part of your page's HTML, so its entries are ordinary links that search engines can follow. It also adds a short list of the entries in structured data, schema.org ItemList (<a href=\"#s9-6\">9.6</a>)."),
 
  ("q3", "How often does the feed refresh?",
-  "Discounts and newly published products reach the widget on their own, usually within a few minutes. A discount with a start date in the future appears exactly when it starts, and one that ends shows that it has ended and leaves with the next update. New blog posts wait for the nightly update at 00:15 UTC - the app shows that time in your store\u0027s own time zone, under <strong>Refresh now</strong> - or for <strong>Refresh now</strong> itself; a post scheduled a day or more ahead appears at its publish time (<a href=\"#s6-1\">6.1</a>, <a href=\"#s6-2\">6.2</a>)."),
+  "Discounts and newly published products reach the widget on their own, usually within a few minutes. A discount with a start date in the future appears exactly when it starts, and one that reaches its end time leaves on its own, with the next entry taking its place. New blog posts, and changes to products already in the feed (name, description, photo), wait for the nightly update at 00:15 UTC - the app shows that time in your store\u0027s own time zone, under <strong>Refresh now</strong> - or for <strong>Refresh now</strong> itself; a post scheduled a day or more ahead appears at its publish time (<a href=\"#s6-1\">6.1</a>, <a href=\"#s6-2\">6.2</a>)."),
 
  ("q5", "Can customers close the widget?",
   "Yes, and it stays closed for the rest of their session (<a href=\"#s4-6\">4.6</a>)."),

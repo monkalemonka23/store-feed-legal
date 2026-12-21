@@ -152,7 +152,7 @@
     { "@type": "Question", "name": "Can search engines see the widget?",
       "acceptedAnswer": { "@type": "Answer", "text": "Yes. The widget is part of your page's HTML, so its entries are ordinary links that search engines can follow. It also adds a short list of the entries in structured data, schema.org ItemList (9.6)." } },
     { "@type": "Question", "name": "How often does the feed refresh?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Discounts and newly published products reach the widget on their own, usually within a few minutes. A discount with a start date in the future appears exactly when it starts, and one that ends shows that it has ended and leaves with the next update. New blog posts wait for the nightly update at 00:15 UTC - the app shows that time in your store's own time zone, under Refresh now - or for Refresh now itself; a post scheduled a day or more ahead appears at its publish time (6.1, 6.2)." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "Discounts and newly published products reach the widget on their own, usually within a few minutes. A discount with a start date in the future appears exactly when it starts, and one that reaches its end time leaves on its own, with the next entry taking its place. New blog posts, and changes to products already in the feed (name, description, photo), wait for the nightly update at 00:15 UTC - the app shows that time in your store's own time zone, under Refresh now - or for Refresh now itself; a post scheduled a day or more ahead appears at its publish time (6.1, 6.2)." } },
     { "@type": "Question", "name": "Can customers close the widget?",
       "acceptedAnswer": { "@type": "Answer", "text": "Yes, and it stays closed for the rest of their session (4.6)." } },
     { "@type": "Question", "name": "Can I put it in more than one place?",
@@ -1625,8 +1625,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   changes, the widget updates on its own, usually within a few minutes. The
   same happens when a product is published on the Online Store (<a href="#s3-1">3.1</a>). The feed
   itself is rebuilt as soon as Shopify tells the app about the change; shoppers
-  see the new entry on the next page they open. New blog posts wait for the
-  nightly update, or for <strong>Refresh now</strong> (<a href="#s6-2">6.2</a>).</p>
+  see the new entry on the next page they open. New blog posts, and changes to
+  products already listed (name, description, photo), wait for the nightly
+  update, or for <strong>Refresh now</strong> (<a href="#s6-2">6.2</a>).</p>
   <p>A discount with a start date in the future joins the widget on its own at
   its start time: the widget knows that time in advance, up to 36 hours ahead,
   and every change to the discount updates it. The same goes for a blog post
@@ -2104,7 +2105,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
   <div class="faq">
     <h3 id="q3">How often does the feed refresh?</h3>
-    <p>Discounts and newly published products reach the widget on their own, usually within a few minutes. A discount with a start date in the future appears exactly when it starts, and one that ends shows that it has ended and leaves with the next update. New blog posts wait for the nightly update at 00:15 UTC - the app shows that time in your store's own time zone, under <strong>Refresh now</strong> - or for <strong>Refresh now</strong> itself; a post scheduled a day or more ahead appears at its publish time (<a href="#s6-1">6.1</a>, <a href="#s6-2">6.2</a>).</p>
+    <p>Discounts and newly published products reach the widget on their own, usually within a few minutes. A discount with a start date in the future appears exactly when it starts, and one that reaches its end time leaves on its own, with the next entry taking its place. New blog posts, and changes to products already in the feed (name, description, photo), wait for the nightly update at 00:15 UTC - the app shows that time in your store's own time zone, under <strong>Refresh now</strong> - or for <strong>Refresh now</strong> itself; a post scheduled a day or more ahead appears at its publish time (<a href="#s6-1">6.1</a>, <a href="#s6-2">6.2</a>).</p>
   </div>
   <div class="faq">
     <h3 id="q5">Can customers close the widget?</h3>

@@ -163,7 +163,9 @@ Key facts, so they are not guessed:
   store's own time zone; a manual refresh is available in the app once every 5 minutes.
   Creating, changing, turning off or deleting a discount in Shopify refreshes the widget
   within seconds, and so does publishing a product on the Online Store (usually within
-  a few minutes).
+  a few minutes). Changes to a product that is already in the feed - its name, its
+  description or its photo - wait for the nightly update or for Refresh now, and so do
+  new blog posts.
 - A discount with a start date in the future joins the widget by itself at its start
   time: the widget learns that time up to 36 hours ahead. A blog post scheduled for
   later behaves the same way, provided the widget learned its time during an earlier

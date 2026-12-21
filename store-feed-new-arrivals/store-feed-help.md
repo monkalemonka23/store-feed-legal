@@ -739,8 +739,9 @@ discount in Shopify, or a Shopify Rollout
 changes, the widget updates on its own, usually within a few minutes. The
 same happens when a product is published on the Online Store (3.1). The feed
 itself is rebuilt as soon as Shopify tells the app about the change; shoppers
-see the new entry on the next page they open. New blog posts wait for the
-nightly update, or for **Refresh now** (6.2).
+see the new entry on the next page they open. New blog posts, and changes to
+products already listed (name, description, photo), wait for the nightly
+update, or for **Refresh now** (6.2).
 
 A discount with a start date in the future joins the widget on its own at
 its start time: the widget knows that time in advance, up to 36 hours ahead,
