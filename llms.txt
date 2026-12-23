@@ -290,6 +290,14 @@ organized on https://growboost.pl/#stock into six entry points:
 - [Adobe Stock portfolio](https://stock.adobe.com/ie/contributor/212028075/MonkaLemonka)
 - [Portfolio by collection](https://monkalemonka.myportfolio.com/): the same work grouped into collections
 
+## About
+
+GrowBoost is made by Monika Szatyłowicz. Over 17 years of
+e-commerce work with online stores and other online businesses: how to make a store
+more effective, where to put the advertising budget so that it wins customers, and
+how to measure the result. Store Feed grew out of dozens of those collaborations.
+Short profile with a photo: https://growboost.pl/#about
+
 ## Company
 
 - [Projects](https://growboost.pl/): the list of GrowBoost projects
