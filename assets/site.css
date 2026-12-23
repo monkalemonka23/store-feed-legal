@@ -949,3 +949,18 @@ a.shot__btn { cursor: pointer; }
 /* --- tabela obaw: trzy kolumny zdan, nie znacznikow --- */
 .tbl--prose td:first-child { width: 34%; color: var(--ink); font-weight: 600; }
 .tbl--prose td { vertical-align: top; }
+
+/* --- "O mnie" na stronie glownej (2026-12-23) --- */
+.about { display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap; }
+.about__photo {
+  display: block; width: 144px; height: 144px; flex: none;
+  border-radius: 50%; object-fit: cover;
+  border: 3px solid var(--brand-soft);
+}
+.about__text { flex: 1 1 320px; min-width: 0; }
+.about__text p { margin-bottom: 12px; }
+.about__text p:last-child { margin-bottom: 0; }
+@media (max-width: 560px) {
+  .about { gap: 16px; }
+  .about__photo { width: 112px; height: 112px; }
+}
