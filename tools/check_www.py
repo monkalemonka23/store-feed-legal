@@ -17,7 +17,8 @@ import check_html
 from axe_core_python.async_playwright import Axe
 from playwright.async_api import async_playwright
 
-PAGES = ['/', '/store-feed-new-arrivals/', '/privacy-policy/', '/store-feed-new-arrivals/terms/', '/404.html']
+PAGES = ['/', '/store-feed-new-arrivals/', '/privacy-policy/', '/store-feed-new-arrivals/terms/', '/404.html',
+         '/blog/', '/blog/shopify-product-recommendations/', '/blog/shopify-show-discounts-new-arrivals/']
 WIDTHS_AXE = [1280, 390]
 WIDTHS_SCROLL = [320, 390, 768, 1024, 1280, 1440]
 RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']

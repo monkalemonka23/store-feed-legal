@@ -4,7 +4,7 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://growboost.pl/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image>
       <image:loc>https://growboost.pl/assets/shots/feed-starter-1200.jpg</image:loc>
     </image:image>
@@ -19,7 +19,7 @@
   </url>
   <url>
     <loc>https://growboost.pl/store-feed-new-arrivals/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image>
       <image:loc>https://growboost.pl/assets/shots/feed-starter-1200.jpg</image:loc>
     </image:image>
@@ -66,11 +66,22 @@
     </video:video>
   </url>
   <url>
+    <loc>https://growboost.pl/blog/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://growboost.pl/blog/shopify-product-recommendations/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <image:image>
+      <image:loc>https://growboost.pl/blog/shopify-product-recommendations/images/shopify-product-recommendations-cover.png</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://growboost.pl/store-feed-new-arrivals/terms/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://growboost.pl/privacy-policy/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
 </urlset>

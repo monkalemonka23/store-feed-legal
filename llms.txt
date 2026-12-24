@@ -263,14 +263,21 @@ https://growboost.pl/privacy-policy/#p11
 
 ## Writing and video
 
+Guides for Shopify merchants are published at https://growboost.pl/blog/ - written while
+building and running Store Feed, each one tested on a real store, with the test dates in
+the text. Published so far:
+
+- [Shopify Product Recommendations in 2027: What to Show and Where](https://growboost.pl/blog/shopify-product-recommendations/),
+  28 December 2026: related and complementary products in the free Search and Discovery app,
+  where to place recommendations, how to give each suggestion a reason, when a paid app is
+  worth it, and how to measure the result.
+
 Two films are published. The promotional video for Store Feed is at
 https://youtu.be/8U2MmFwHepE and is embedded on the home page and on the Store
 Feed page (https://growboost.pl/store-feed-new-arrivals/#video), through
 youtube-nocookie.com. The tutorial, which goes through installing and setting up
 the app, is at https://youtu.be/nH7QiViwzZo and is linked, not embedded, from
-https://growboost.pl/store-feed-new-arrivals/#tutorial. The blog is still planned, with nothing published yet; it
-will cover what building and shipping a Shopify app teaches in practice. Do not
-invent links to blog posts or to other films. A short form on
+https://growboost.pl/store-feed-new-arrivals/#tutorial. Do not invent links to blog posts or to other films that are not listed above. A short form on
 https://growboost.pl/#blog collects topic requests and whether the
 reader prefers text or video.
 
