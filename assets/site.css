@@ -303,15 +303,18 @@ body { overflow-anchor: none; }
 
 .tblwrap { overflow-x: auto; margin-bottom: 20px; position: relative; }
 .tblwrap:focus-visible { outline: 2px solid var(--brand-ink); outline-offset: 3px; }
-.tbl { border-collapse: collapse; width: 100%; min-width: 420px; font-size: 14.5px; }
-.tbl th, .tbl td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; }
-.tbl th { font-weight: 600; color: var(--ink); }
-.tbl thead th { border-bottom: 2px solid var(--line); }
-.tbl td + td, .tbl th + th { text-align: center; width: 90px; }
-.tbl td:first-child { color: var(--ink-soft); }
-/* Tabela, w ktorej druga kolumna to zdania, nie znaczniki (np. uprawnienia
+table.tbl { border-collapse: collapse; width: 100%; min-width: 420px; font-size: 14.5px; }
+table.tbl th, table.tbl td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+table.tbl th { font-weight: 600; color: var(--ink); }
+table.tbl thead th { border-bottom: 2px solid var(--line); }
+table.tbl td + td, table.tbl th + th { text-align: center; width: 90px; }
+table.tbl td:first-child { color: var(--ink-soft); }
+/* Reguly tabel sa zwiazane z elementem <table>, bo wpisy bloga uzywaja klasy
+   .tbl na otaczajacym <div> (przewijanie w bok). Bez tego min-width z tej
+   reguly rozpychal strone artykulu na telefonie (zmierzone 2026-12-24).
+   Tabela, w ktorej druga kolumna to zdania, nie znaczniki (np. uprawnienia
    aplikacji w polityce prywatnosci): bez centrowania i bez stalej szerokosci. */
-.tbl--prose td + td, .tbl--prose th + th { text-align: left; width: auto; }
+table.tbl--prose td + td, table.tbl--prose th + th { text-align: left; width: auto; }
 
 .note {
   border-left: 3px solid var(--brand); background: var(--brand-soft);
@@ -875,7 +878,7 @@ a.shot__btn { cursor: pointer; }
 
 /* --- buzki: zadowolona i zmartwiona --- */
 .face { flex: none; vertical-align: -5px; }
-.tbl .face { margin-right: 8px; }
+table.tbl .face { margin-right: 8px; }
 
 /* --- cennik: dwa plany obok siebie, Starter pierwszy --- */
 @media (min-width: 680px) {
@@ -947,8 +950,8 @@ a.shot__btn { cursor: pointer; }
 .plan__note { font-size: 13.5px; color: var(--ink-mute); margin: 12px 0 0; }
 
 /* --- tabela obaw: trzy kolumny zdan, nie znacznikow --- */
-.tbl--prose td:first-child { width: 34%; color: var(--ink); font-weight: 600; }
-.tbl--prose td { vertical-align: top; }
+table.tbl--prose td:first-child { width: 34%; color: var(--ink); font-weight: 600; }
+table.tbl--prose td { vertical-align: top; }
 
 /* --- "O mnie" na stronie glownej (2026-12-23) --- */
 .about { display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap; }
@@ -964,3 +967,19 @@ a.shot__btn { cursor: pointer; }
   .about { gap: 16px; }
   .about__photo { width: 112px; height: 112px; }
 }
+
+/* --- lista wpisow bloga (strona glowna i /blog/) 2026-12-24 --- */
+.posts{list-style:none;margin:0;padding:0;display:grid;gap:26px}
+.post{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.post a.post__cover{display:block}
+.post img{display:block;width:100%;height:auto}
+.post__body{padding:18px 22px 22px}
+.post__date{font-size:13.5px;color:var(--ink-mute);margin:0 0 6px}
+.post__name{font-size:21px;font-weight:700;letter-spacing:-0.01em;margin:0 0 8px;line-height:1.25}
+.post__name a{color:var(--ink)}
+.post__name a:hover{color:var(--brand-ink)}
+.post__desc{font-size:15.5px;color:var(--ink-mute);margin:0 0 12px}
+.post__more{font-size:15px;font-weight:600}
+@media (min-width:760px){.post{display:grid;grid-template-columns:320px 1fr;align-items:center;gap:0}
+ .post a.post__cover{padding:16px 0 16px 16px}
+ .post a.post__cover img{border-radius:12px}}

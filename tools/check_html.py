@@ -16,7 +16,9 @@ import sys
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
         'meta', 'param', 'source', 'track', 'wbr'}
 PAGES = ['index.html', 'store-feed-new-arrivals/index.html', 'privacy-policy/index.html',
-         'store-feed-new-arrivals/terms/index.html', '404.html']
+         'store-feed-new-arrivals/terms/index.html', '404.html', 'blog/index.html',
+         'blog/shopify-product-recommendations/index.html',
+         'blog/shopify-show-discounts-new-arrivals/index.html']
 
 
 # Cudzyslow w srodku wartosci atrybutu konczy ja wczesniej, a reszta tekstu
@@ -27,7 +29,7 @@ ATTR_OK = re.compile(r'^(data-|aria-)[a-z0-9-]+$|^(id|class|style|title|lang|dir
                      r'|href|rel|target|type|name|value|content|width|height|loading|decoding|media'
                      r'|charset|property|scope|colspan|rowspan|for|action|method|placeholder|required'
                      r'|checked|selected|disabled|hidden|tabindex|open|start|reversed|accept|autocomplete'
-                     r'|crossorigin|referrerpolicy|allow|allowfullscreen|novalidate|defer|async|integrity|viewbox|fill|stroke'
+                     r'|crossorigin|referrerpolicy|allow|allowfullscreen|novalidate|defer|async|integrity|datetime|cite|viewbox|fill|stroke'
                      r'|stroke-width|stroke-linecap|stroke-linejoin|d|x|y|x1|y1|x2|y2|cx|cy|r|rx|ry'
                      r'|points|transform|offset|stop-color|gradientunits|focusable|preserveaspectratio'
                      r'|xmlns|xmlns:xlink|version|clip-path|opacity|fill-rule|font-size|text-anchor'
