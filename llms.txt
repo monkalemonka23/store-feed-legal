@@ -268,7 +268,7 @@ building and running Store Feed, each one tested on a real store, with the test 
 the text. Published so far:
 
 - [Shopify Product Recommendations in 2027: What to Show and Where](https://growboost.pl/blog/shopify-product-recommendations/),
-  28 December 2026: related and complementary products in the free Search and Discovery app,
+  29 December 2026: related and complementary products in the free Search and Discovery app,
   where to place recommendations, how to give each suggestion a reason, when a paid app is
   worth it, and how to measure the result.
 
