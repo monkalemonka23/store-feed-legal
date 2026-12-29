@@ -264,6 +264,7 @@ https://growboost.pl/privacy-policy/#p11
 ## Writing and video
 
 Guides for Shopify merchants are published at https://growboost.pl/blog/ - written while
+  RSS feed: https://growboost.pl/blog/feed.xml
 building and running Store Feed, each one tested on a real store, with the test dates in
 the text. Published so far:
 
