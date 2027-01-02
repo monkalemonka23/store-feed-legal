@@ -23,6 +23,7 @@ simply point to it.
 | Hide a discount from the widget (Discounts page) | Yes | Yes |
 | Choose which discount codes appear | No | Yes |
 | Discounts for specific markets, shown in their markets | Yes | Yes |
+| Products not sold in a market hidden there | Yes | Yes |
 | Number of entries in the widget | up to 6 | 6, 12 or 24 |
 | Time window (last 7, 14 or 30 days) | Yes | Yes |
 | Widget title | Yes | Yes |
@@ -33,6 +34,7 @@ simply point to it.
 | Automatic daily refresh + manual refresh | Yes | Yes |
 | Accent color | No | Yes |
 | Product and blog images | No | Yes |
+| Look (Classic or Clean) | Classic only | Yes |
 | Icon style (Flat, 3D, Emoticon) | Emoticon only | Yes |
 | How the widget opens and its height | No | Yes |
 | Show only chosen collections and blogs | No | Yes |
@@ -201,6 +203,10 @@ A product appears when it is:
 - **available on the Online Store sales channel**,
 - **published within the chosen time window** (last 7, 14 or 30 days).
 
+In a market that doesn't sell the product (excluded from the market's
+catalog), the product is left out for shoppers there once you allow markets
+on the **Discounts** page (3.3.6).
+
 Tip: a product added through an import or an app is sometimes active but not
 available on the Online Store channel. Open the product in Shopify, check
 **Sales channels** and make sure **Online Store** is ticked.
@@ -250,7 +256,7 @@ specific markets (3.3.6).
   customers. An automatic discount for selected customers only (a customer
   segment or a list of customers) doesn't appear.
 - **Discounts for specific markets** (for example only Canada) appear only
-  to shoppers in those markets, after you allow market discounts on the
+  to shoppers in those markets, after you click **Allow markets** on the
   **Discounts** page (3.3.6). Until then they don't appear.
 - **Discount codes** appear when they are **available to all customers**, or
   when you add the tag `public` to a code that is limited to some customers.
@@ -325,6 +331,10 @@ specific markets (3.3.6).
   becomes "20.94 CAD off" for a shopper in Canada. Checkout applies the
   discount in the shopper's currency; small differences from rounding are
   possible.
+- Percentages (for example "10% off") stay the same in every currency. If
+  you set different product prices per market (a price adjustment or fixed
+  prices), the widget shows the same cards: it shows no product prices, and
+  Shopify applies the discount to the shopper's prices at checkout.
 - Automatic discounts (no code) show, where other cards have the code
   buttons, "Already applied in your cart" when the discount already
   applies in the shopper's cart, or "Applies automatically once you meet
@@ -439,22 +449,29 @@ set up.
   (13). A hidden promotion doesn't count as the newest.
 - The promotion is one of the 6 entries on Free. Promotions can't be turned
   off on Free; hide them on the **Discounts** page instead.
-- If the newest promotion is limited to some markets (3.3.6), shoppers in
-  other markets see no promotion until it ends or you hide it.
+- Discounts for specific markets (3.3.6) don't take the place of your
+  newest promotion for everyone. Shoppers in such a market see the newest
+  promotion available to them: the market discount when it is newer,
+  otherwise the one for everyone. Shoppers in other markets see the newest
+  promotion for everyone, as if the market discount didn't exist.
 - With Starter the widget shows all your promotions, up to the number of
   entries, and you can choose which codes appear (3.3.1).
 
-#### 3.3.6 Discounts for specific markets
+#### 3.3.6 Discounts and products for specific markets
 
 A discount limited to some markets (for example only Canada) can appear in
-the widget only for shoppers in those markets. Both plans.
+the widget only for shoppers in those markets, and a product you don't sell
+in a market (excluded from that market's catalog) can be left out of the
+widget there. Both plans.
 
-1. Open **Discounts** in the app menu. When you have such discounts, a box
-   at the top offers **Allow market discounts**.
+1. Open **Discounts** in the app menu. When you have market discounts or
+   you sell to more than one country, a box at the top offers
+   **Allow markets**.
 2. Click it and accept in the Shopify window. Shopify asks you to let Store
-   Feed read your markets and save a list of discounts on each market.
-3. The widget updates right away. On the **Discounts** page such a discount
-   shows **In widget** with "Only shoppers in those markets see it".
+   Feed read your markets and which products each market sells, and save a
+   list for each market.
+3. The widget updates right away. On the **Discounts** page a market
+   discount shows **In widget** with "Only shoppers in those markets see it".
 
 How Store Feed decides:
 
@@ -463,9 +480,20 @@ How Store Feed decides:
   Europe appears for shoppers in a Poland market too, but a discount for
   Poland doesn't appear for the whole Europe market, because shoppers there
   from other countries couldn't use it.
+- Shopify lets a discount target markets, not single countries. To give a
+  discount only to shoppers in Poland while Poland is part of your Europe
+  market, add a market for Poland in Shopify (it can sit inside Europe) and
+  pick that market in the discount. Shoppers in Poland then see it in the
+  widget, together with your discounts for the whole of Europe.
 - Markets defined by something other than countries (for example B2B
   company locations or a retail location) get no market discounts.
-- Without this access, market discounts stay out of the widget, as before.
+- Products: a product card is left out in a market that doesn't sell the
+  product. On a promotion card, such a product's name stays in the terms
+  without a link, and a card that would lead only to that product leads to
+  your newest products instead. Store Feed checks this for the first
+  country of each market.
+- Without this access, market discounts stay out of the widget and shoppers
+  in every market see the same products, as before.
 
 ### 3.4 When there are more updates than places
 
@@ -587,6 +615,19 @@ stays readable. Where the accent color would be hard to read on your
 background, the widget uses your text color instead.
 
 Enter the color as a hex code in the `#RRGGBB` format, for example `#7F77DD`.
+
+### 4.2a Look (Starter)
+
+Two looks, set in **Look** on the app's home page:
+- **Classic** (default, and always on the Free plan): cards with frames;
+  discount terms and collections are shown on the card, with a separate
+  Copy button next to the code.
+- **Clean**: lighter, without frames. Promotions sit on a light background
+  in your accent color, with the code and "Use code" first. Tapping the code
+  copies it (the copy icon turns into a check and "Copied"). Terms show in
+  one line; "more" opens all terms and the collections the discount is for.
+
+Both looks use the same content, accent color, icons and settings.
 
 ### 4.3 Icon style (Starter)
 
@@ -914,7 +955,7 @@ and why.
 3. At least one of its products can still be bought (3.3.1).
 4. If a Shopify Rollout gives it to only part of your traffic, it waits until
    the rollout reaches everyone (3.8).
-5. If it is limited to some markets, allow market discounts on the
+5. If it is limited to some markets, click **Allow markets** on the
    **Discounts** page (3.3.6). Shoppers outside its markets don't see it.
 6. Click **Refresh now** (6.2).
 
@@ -985,9 +1026,10 @@ widget. On Free promotions can't be turned off; hide a promotion on the
 
 Store Feed reads your products, blog articles, discounts and discount
 rollouts, and which sections of your theme carry the widget. If you allow
-market discounts (3.3.6), it also reads your markets and their countries
-and saves on each market the list of market discounts the widget may show
-there. It requests no
+markets (3.3.6), it also reads your markets, their countries and which of
+the products in the widget each market sells, and saves on each market the
+list of market discounts the widget may show there and of products it
+leaves out there. It requests no
 customer permissions and stores no personal data about your shoppers. It
 stores your store's address, the access Shopify gives the app, your widget
 settings, the current feed, daily totals of views and clicks per device
@@ -1080,7 +1122,8 @@ structured data (schema.org ItemList).
 - It does not run A/B tests and does not pick different entries for
   different shoppers. Every shopper sees the same entries, chosen the same
   way. What can differ for one shopper: a discount for specific markets
-  shows only in those markets (3.3.6), an entry is skipped when they are
+  shows only in those markets and a product not sold in their market is
+  left out (3.3.6), an entry is skipped when they are
   already on its page (3.5), a promotion they already have in their cart
   moves to the end of the list (3.4), and the notes about their own cart and
   the **Viewing** mark (3.5).
@@ -1091,9 +1134,9 @@ structured data (schema.org ItemList).
   (4.3b). Names and titles are shown in your store's default language, also
   when you translated them with Translate & Adapt, and the widget title is
   one text for all languages.
-- It does not adjust the list to B2B catalogs, and apart from discounts for
-  specific markets (shown only in their markets once you allow it, 3.3.6),
-  shoppers in every market see the same entries. Amounts on promotion cards
+- It does not adjust the list to B2B catalogs, and apart from discounts and
+  products for specific markets (once you allow markets, 3.3.6), shoppers
+  in every market see the same entries. Amounts on promotion cards
   are converted to the shopper's currency (3.3.2).
 - It does not work on headless storefronts (Hydrogen or your own
   front end): the widget is a block for Online Store themes.
@@ -1243,5 +1286,5 @@ All plans. Open **Discounts** in the app menu.
   promotion at a time, the newest (3.3.5): **Next in widget** marks the one
   that takes its place when it ends, and hiding the newest one moves the
   next one up.
-- **Allow market discounts**: shown when you have discounts limited to some
-  markets and haven't allowed them yet (3.3.6).
+- **Allow markets**: shown when you have discounts limited to some markets
+  or sell to more than one country, and haven't allowed markets yet (3.3.6).

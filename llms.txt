@@ -206,11 +206,17 @@ Key facts, so they are not guessed:
   request never arrives, everything is deleted 20 days after uninstalling.
 - The widget belongs to the theme it was added to. After another theme is published,
   the app lists its pages as not added yet and the block has to be added again.
-- Markets, B2B and translations: every shopper sees the same entries, with one
-  exception - a discount limited to some Shopify markets appears only to shoppers in
-  those markets, on both plans, after the merchant turns on "Allow market discounts" on
-  the Discounts page (Shopify then asks to let the app read the markets and save on each
-  market which discounts may show there). Without that, market discounts stay out. A
+- Markets, B2B and translations: every shopper sees the same entries, with two
+  exceptions, both after the merchant clicks "Allow markets" on the Discounts page
+  (Shopify then asks for three optional permissions: read the markets and their
+  countries, read which products each market sells, and save on each market the list of
+  discounts it may show and of products it leaves out). First, a discount limited to
+  some Shopify markets appears only to shoppers in those markets, on both plans. Second,
+  a product the store does not sell in a market is left out of the widget for shoppers
+  there, and its name stays in a promotion's conditions without a link. On the Free plan
+  a market discount does not take the single promotion place away from other markets:
+  shoppers there see the newest promotion for everyone. Without that click, market
+  discounts stay out and every market sees the same products. A
   market discount appears in a market only when every country of that market is covered
   by the discount, and markets defined by something other than countries, for example
   B2B company locations, get none. The widget does

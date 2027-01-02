@@ -207,8 +207,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <tr><td><code>read_themes</code></td><td>Checks which sections of your theme carry the widget, so the app can show where it is added or hidden.</td></tr>
         <tr><td><code>read_rollouts</code></td><td>Reads Shopify discount rollouts, so the widget only promotes discounts that every shopper gets.</td></tr>
         <tr><td><code>write_app_proxy</code></td><td>Lets the widget send view and click counts through your store's own address, signed by Shopify.</td></tr>
-        <tr><td><code>read_markets</code> (optional)</td><td>Reads your markets and the countries in them, so a discount limited to some markets is shown only to shoppers in those markets. Requested only when you turn on <strong>Allow market discounts</strong> in the app.</td></tr>
-        <tr><td><code>write_market_metafields</code> (optional)</td><td>Saves on each market the list of market discounts the widget may show there. Nothing else in your markets is changed. Requested together with the permission above.</td></tr>
+        <tr><td><code>read_markets</code> (optional, asked only when you click <strong>Allow markets</strong>)</td><td>Reads your markets and the countries in them, so a discount limited to some markets is shown only to shoppers in those markets.</td></tr>
+        <tr><td><code>read_publications</code> (optional, asked together with <code>read_markets</code>)</td><td>Reads which of the products in the widget each market sells, so a product you do not sell in a market is left out of the widget there.</td></tr>
+        <tr><td><code>write_market_metafields</code> (optional)</td><td>Saves on each market the list of market discounts the widget may show there and of products it leaves out there. Nothing else in your markets is changed. Requested together with the permission above.</td></tr>
       </tbody>
     </table>
     </div>

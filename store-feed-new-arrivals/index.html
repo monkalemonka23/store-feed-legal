@@ -47,7 +47,7 @@
   "downloadUrl": "https://apps.shopify.com/store-feed",
   "sameAs": "https://apps.shopify.com/store-feed",
   "datePublished": "2026-12-07",
-  "softwareVersion": "1.2.0",
+  "softwareVersion": "1.3.0",
   "inLanguage": "en",
   "description": "A Shopify storefront widget that shows the discount codes and promotions a store is running, then its new blog articles and new products, newest first, on every page. Codes carry their terms and an end date and go into the cart with one tap. Installed through Theme Editor app blocks.",
   "featureList": [
@@ -142,7 +142,7 @@
     { "@type": "Question", "name": "Which themes is it tested on?",
       "acceptedAnswer": { "@type": "Answer", "text": "Horizon, Dawn, Savor, Craft, Ritual, Publisher, Heritage and Taste. It works with any Online Store 2.0 theme that supports app blocks, so a theme not on this list, or a customized one, will most likely work too. If something doesn't look right, write to us with the theme name, the page address and a screenshot: a fix in the app reaches every store (11.4)." } },
     { "@type": "Question", "name": "Does it work with Shopify Markets, B2B or a headless storefront?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Markets: every shopper sees the same entries, with one exception - a discount limited to some markets appears only to shoppers in those markets, on both plans. You turn that on once with Allow market discounts on the Discounts page, and Shopify asks you to let Store Feed read your markets and save on each market which discounts may show there. Without it, market discounts stay out of the widget as before. A market defined by something other than countries, for example B2B company locations, gets no market discounts (3.3.6). B2B: the widget does not adjust the list to a B2B catalog. Amounts on promotion cards are converted to the shopper's currency with Shopify's exchange rate, with the currency code added, for example \"20.94 CAD off\". Translations: names and titles appear in your store's default language, also when you have translated them with Translate & Adapt, and the widget title is one text for all languages. Right-to-left languages (Arabic, Hebrew, Persian, Urdu) are not tested. Headless storefronts (Hydrogen or your own front end): no, the widget is a block for Online Store themes (10, 3.3.2, 11.4)." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "Markets: every shopper sees the same entries, with two exceptions, and both need one click on Allow markets on the app's Discounts page. First, a discount limited to some markets appears only to shoppers in those markets, on both plans. Second, a product you do not sell in a market is left out of the widget for shoppers there; its name stays in a promotion's conditions, without a link. Shopify lets a discount target markets, not single countries: to give a discount only to Poland inside a Europe market, add a market for Poland in Shopify, which can sit inside Europe, and pick it in the discount. A market discount shows in a market only when every country of that market is covered, so a discount for Poland alone does not show across a whole Europe market. Shopify asks for three optional permissions at that click, and without them market discounts stay out of the widget and every market sees the same products. A market defined by something other than countries, for example B2B company locations, gets no market discounts (3.3.6). B2B: the widget does not adjust the list to a B2B catalog. Amounts on promotion cards are converted to the shopper's currency with Shopify's exchange rate, with the currency code added, for example \"20.94 CAD off\"; percentages stay as they are, and the widget never shows product prices. Translations: names and titles appear in your store's default language, also when you have translated them with Translate & Adapt, and the widget title is one text for all languages. Right-to-left languages (Arabic, Hebrew, Persian, Urdu) are not tested. Headless storefronts (Hydrogen or your own front end): no, the widget is a block for Online Store themes (10, 3.3.2, 11.4)." } },
     { "@type": "Question", "name": "What happens when I switch themes?",
       "acceptedAnswer": { "@type": "Answer", "text": "The widget belongs to the theme you added it to. After you publish another theme, the app shows its pages as not added yet - click Add again and the widget is back, with the same settings (2.1)." } },
     { "@type": "Question", "name": "Will it slow my store down?",
@@ -165,6 +165,8 @@
       "acceptedAnswer": { "@type": "Answer", "text": "The widget disappears from your store together with the app, and you don't need to edit your theme. Shopify cancels a Starter subscription automatically. About 48 hours later Shopify asks apps to erase the store's data, and we then permanently delete your settings, the feed and the statistics. If that request never arrives, we delete everything ourselves 20 days after you uninstall (1.3, 9.3)." } },
     { "@type": "Question", "name": "I run a large store. Will it keep up?",
       "acceptedAnswer": { "@type": "Answer", "text": "Yes. The widget is part of your store's pages and Shopify serves it with them, so our servers are not involved in showing it and heavy traffic does not slow it down. The size of your catalog does not matter either: each update reads only the newest products from the time window, the newest posts and your active discounts (11.1)." } },
+    { "@type": "Question", "name": "Does the Free plan show promotions?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, one at a time: the newest one, next to your new products. When it ends, the next newest takes its place on its own. To show a different one, hide the newer one on the Discounts page. A discount limited to some markets does not take that place away from everyone else: shoppers in its market see the newest promotion available to them, and shoppers elsewhere see the newest promotion for everyone. Starter shows all your promotions, up to the number of entries, and lets you pick which codes appear (3.3.5, 3.3.6)." } },
     { "@type": "Question", "name": "I have few new products. Is it still worth it?",
       "acceptedAnswer": { "@type": "Answer", "text": "With few new products the list can be short or empty. Choose the 30-day time window and let your promotions fill it: Free shows the newest one at a time, Starter shows all of them, and adds your blog posts. The Free plan has no time limit, so you can see how it looks on your own store before deciding (3.3.5, 11.2)." } },
     { "@type": "Question", "name": "How are views and clicks counted?",
@@ -295,6 +297,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
       <div class="demo__feed">
+        <p class="demo__tag">Store Feed</p>
         <p class="demo__h">What's new</p>
         <ul>
           <li><span>20% off with TOTE20<small class="demo__end">Ends in 3 days</small></span><button class="demo__btn" type="button" data-demo-use aria-pressed="false">Use code</button></li>
@@ -303,29 +306,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </ul>
       </div>
     </div>
-    <p class="demo__note">A sample storefront, not a real shop. Press <strong>Use code</strong>: the price drops and the code is already in the cart. That is the whole thing a shopper does on your store - one tap, nothing to type, nothing to copy.</p>
-  </div>
-
-  <h2 class="sep-top" id="gain">What you get from it</h2>
-  <div class="two">
-    <div>
-      <h3>If you own the store</h3>
-      <ul>
-        <li><b>Less upkeep</b>The feed follows your Shopify data, so a promotion starts and ends on its own. No banner to swap on a Sunday evening.</li>
-        <li><b>No theme code to edit</b>You add the widget in the theme editor, where you can see it, and you move it the same way.</li>
-        <li><b>Nothing collected about your shoppers</b>The widget sets no cookies and stores no personal data.</li>
-        <li><b>Free to start, with no deadline</b>The free plan has no time limit. Starter is $7.99 a month, with a 14-day free trial.</li>
-      </ul>
-    </div>
-    <div>
-      <h3>If you run the marketing</h3>
-      <ul>
-        <li><b>Codes people actually see</b>They sit on every page where you place the widget, not only in one newsletter that went out on Tuesday.</li>
-        <li><b>One tap to use a code</b>The shopper sends it to the cart, or copies it for checkout. No retyping, no mistakes.</li>
-        <li><b>Deadlines in plain sight</b>Promotion cards carry the conditions and when the offer ends.</li>
-        <li><b>Numbers you can act on</b>Starter splits views and clicks by device and by widget place, and exports them to CSV.</li>
-      </ul>
-    </div>
+    <p class="demo__note">A sample storefront, not a real shop. The white block is your page; the part below the line is Store Feed. Press <strong>Use code</strong>: the code goes straight into the cart, ready for checkout. One tap, nothing to type, nothing to copy. Prices on your pages stay as they are - Shopify takes the discount off in the cart.</p>
   </div>
 
   <aside class="tldr" aria-labelledby="tldr-h">
@@ -462,6 +443,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <h2 class="sep-top" id="overview-h">How Store Feed helps you</h2>
   <p class="sub">Five jobs it takes off your hands, whatever you sell. Each one gets a green face as you scroll past it: that part is handled.</p>
 
+  <p class="sub">Pick the column that is yours. Everything under that heading is what you get.</p>
+
+  <div class="two">
+    <div>
+      <h3 class="two__who">If you own the store <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 14 2 7h3.4V2h5.2v5H14z"/></svg></h3>
+      <ul>
+        <li><b>Less upkeep</b>The feed follows your Shopify data, so a promotion starts and ends on its own. No banner to swap on a Sunday evening.</li>
+        <li><b>No theme code to edit</b>You add the widget in the theme editor, where you can see it, and you move it the same way.</li>
+        <li><b>Nothing collected about your shoppers</b>The widget sets no cookies and stores no personal data.</li>
+        <li><b>Free to start, with no deadline</b>The free plan has no time limit. Starter is $7.99 a month, with a 14-day free trial.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="two__who">If you run the marketing <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 14 2 7h3.4V2h5.2v5H14z"/></svg></h3>
+      <ul>
+        <li><b>Codes people actually see</b>They sit on every page where you place the widget, not only in one newsletter that went out on Tuesday.</li>
+        <li><b>One tap to use a code</b>The shopper sends it to the cart, or copies it for checkout. No retyping, no mistakes.</li>
+        <li><b>Deadlines in plain sight</b>Promotion cards carry the conditions and when the offer ends.</li>
+        <li><b>Numbers you can act on</b>Starter splits views and clicks by device and by widget place, and exports them to CSV.</li>
+      </ul>
+    </div>
+  </div>
+
   <ul class="steps">
     <li class="step">
       <p class="step__h"><span class="step__mark" aria-hidden="true"><span class="step__num">1</span><svg class="face step__face" width="28" height="28" aria-hidden="true" focusable="false"><use href="#face-happy"></use></svg></span><span>Peace of mind</span></p>
@@ -535,6 +539,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li>6, 12 or 24 entries</li>
         <li>All your promotions at once, and your blog posts</li>
         <li>Product and blog images in the feed</li>
+        <li>Two looks to choose from: Classic or Clean</li>
         <li>Accent color and icon style (Flat, 3D, Emoticon)</li>
         <li>Chosen collections and blogs only, excluded tags, and which discount codes appear</li>
         <li>Views, clicks and click-rate statistics, with CSV export</li>
@@ -935,7 +940,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <li><a href="#s3-3-3">3.3.3 Use code and Copy buttons</a></li>
               <li><a href="#s3-3-4">3.3.4 Naming discounts in Shopify</a></li>
               <li><a href="#s3-3-5">3.3.5 Free plan: one promotion at a time</a></li>
-              <li><a href="#s3-3-6">3.3.6 Discounts for specific markets</a></li>
+              <li><a href="#s3-3-6">3.3.6 Discounts and products for specific markets</a></li>
             </ul>
           </li>
           <li><a href="#s3-4">When there are more updates than places</a></li>
@@ -948,7 +953,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li value="4"><a href="#s4">Appearance: look and feel</a>
         <ol>
           <li><a href="#s4-1">Widget title</a></li>
-          <li><a href="#s4-2">Accent color (Starter)</a></li>
+          <li><a href="#s4-2">Accent color (Starter)</a>
+            <ul>
+              <li><a href="#s4-2a">4.2a Look (Starter)</a></li>
+            </ul>
+          </li>
           <li><a href="#s4-3">Icon style (Starter)</a>
             <ul>
               <li><a href="#s4-3a">4.3a Product and blog images (Starter)</a></li>
@@ -1024,6 +1033,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <tr><td>Hide a discount from the widget (Discounts page)</td><td><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
         <tr><td>Choose which discount codes appear</td><td><span aria-hidden="true">-</span><span class="sr-only">Not included</span></td><td><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
         <tr><td>Discounts for specific markets, shown in their markets</td><td><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+        <tr><td>Products not sold in a market hidden there</td><td><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
         <tr><td>Number of entries in the widget</td><td>up to 6</td><td>6, 12 or 24</td></tr>
         <tr><td>Time window (last 7, 14 or 30 days)</td><td><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
         <tr><td>Widget title</td><td><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
@@ -1034,6 +1044,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <tr><td>Automatic daily refresh + manual refresh</td><td><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
         <tr><td>Accent color</td><td><span aria-hidden="true">-</span><span class="sr-only">Not included</span></td><td><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
         <tr><td>Product and blog images</td><td><span aria-hidden="true">-</span><span class="sr-only">Not included</span></td><td><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+        <tr><td>Look (Classic or Clean)</td><td>Classic only</td><td><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
         <tr><td>Icon style (Flat, 3D, Emoticon)</td><td>Emoticon only</td><td><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
         <tr><td>How the widget opens and its height</td><td><span aria-hidden="true">-</span><span class="sr-only">Not included</span></td><td><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
         <tr><td>Show only chosen collections and blogs</td><td><span aria-hidden="true">-</span><span class="sr-only">Not included</span></td><td><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
@@ -1187,6 +1198,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <li><strong>available on the Online Store sales channel</strong>,</li>
   <li><strong>published within the chosen time window</strong> (last 7, 14 or 30 days).</li>
   </ul>
+  <p>In a market that doesn't sell the product (excluded from the market's
+  catalog), the product is left out for shoppers there once you allow markets
+  on the <strong>Discounts</strong> page (<a href="#s3-3-6">3.3.6</a>).</p>
   <div class="note">
       <p>Tip: a product added through an import or an app is sometimes active but not
   available on the Online Store channel. Open the product in Shopify, check
@@ -1228,7 +1242,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     customers. An automatic discount for selected customers only (a customer
     segment or a list of customers) doesn't appear.</li>
   <li><strong>Discounts for specific markets</strong> (for example only Canada) appear only
-    to shoppers in those markets, after you allow market discounts on the
+    to shoppers in those markets, after you click <strong>Allow markets</strong> on the
     <strong>Discounts</strong> page (<a href="#s3-3-6">3.3.6</a>). Until then they don't appear.</li>
   <li><strong>Discount codes</strong> appear when they are <strong>available to all customers</strong>, or
     when you add the tag <code>public</code> to a code that is limited to some customers.
@@ -1303,6 +1317,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     becomes "20.94 CAD off" for a shopper in Canada. Checkout applies the
     discount in the shopper's currency; small differences from rounding are
     possible.</li>
+  <li>Percentages (for example "10% off") stay the same in every currency. If
+    you set different product prices per market (a price adjustment or fixed
+    prices), the widget shows the same cards: it shows no product prices, and
+    Shopify applies the discount to the shopper's prices at checkout.</li>
   <li>Automatic discounts (no code) show, where other cards have the code
     buttons, "Already applied in your cart" when the discount already
     applies in the shopper's cart, or "Applies automatically once you meet
@@ -1416,21 +1434,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     (<a href="#s13">13</a>). A hidden promotion doesn't count as the newest.</li>
   <li>The promotion is one of the 6 entries on Free. Promotions can't be turned
     off on Free; hide them on the <strong>Discounts</strong> page instead.</li>
-  <li>If the newest promotion is limited to some markets (<a href="#s3-3-6">3.3.6</a>), shoppers in
-    other markets see no promotion until it ends or you hide it.</li>
+  <li>Discounts for specific markets (<a href="#s3-3-6">3.3.6</a>) don't take the place of your
+    newest promotion for everyone. Shoppers in such a market see the newest
+    promotion available to them: the market discount when it is newer,
+    otherwise the one for everyone. Shoppers in other markets see the newest
+    promotion for everyone, as if the market discount didn't exist.</li>
   <li>With Starter the widget shows all your promotions, up to the number of
     entries, and you can choose which codes appear (<a href="#s3-3-1">3.3.1</a>).</li>
   </ul>
-  <h5 id="s3-3-6">3.3.6 Discounts for specific markets</h5>
+  <h5 id="s3-3-6">3.3.6 Discounts and products for specific markets</h5>
   <p>A discount limited to some markets (for example only Canada) can appear in
-  the widget only for shoppers in those markets. Both plans.</p>
+  the widget only for shoppers in those markets, and a product you don't sell
+  in a market (excluded from that market's catalog) can be left out of the
+  widget there. Both plans.</p>
   <ol>
-  <li>Open <strong>Discounts</strong> in the app menu. When you have such discounts, a box
-     at the top offers <strong>Allow market discounts</strong>.</li>
+  <li>Open <strong>Discounts</strong> in the app menu. When you have market discounts or
+     you sell to more than one country, a box at the top offers
+     <strong>Allow markets</strong>.</li>
   <li>Click it and accept in the Shopify window. Shopify asks you to let Store
-     Feed read your markets and save a list of discounts on each market.</li>
-  <li>The widget updates right away. On the <strong>Discounts</strong> page such a discount
-     shows <strong>In widget</strong> with "Only shoppers in those markets see it".</li>
+     Feed read your markets and which products each market sells, and save a
+     list for each market.</li>
+  <li>The widget updates right away. On the <strong>Discounts</strong> page a market
+     discount shows <strong>In widget</strong> with "Only shoppers in those markets see it".</li>
   </ol>
   <p>How Store Feed decides:</p>
   <ul>
@@ -1439,9 +1464,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     Europe appears for shoppers in a Poland market too, but a discount for
     Poland doesn't appear for the whole Europe market, because shoppers there
     from other countries couldn't use it.</li>
+  <li>Shopify lets a discount target markets, not single countries. To give a
+    discount only to shoppers in Poland while Poland is part of your Europe
+    market, add a market for Poland in Shopify (it can sit inside Europe) and
+    pick that market in the discount. Shoppers in Poland then see it in the
+    widget, together with your discounts for the whole of Europe.</li>
   <li>Markets defined by something other than countries (for example B2B
     company locations or a retail location) get no market discounts.</li>
-  <li>Without this access, market discounts stay out of the widget, as before.</li>
+  <li>Products: a product card is left out in a market that doesn't sell the
+    product. On a promotion card, such a product's name stays in the terms
+    without a link, and a card that would lead only to that product leads to
+    your newest products instead. Store Feed checks this for the first
+    country of each market.</li>
+  <li>Without this access, market discounts stay out of the widget and shoppers
+    in every market see the same products, as before.</li>
   </ul>
   <h4 id="s3-4">3.4 When there are more updates than places</h4>
   <p>The number of entries is set in <strong>Max entries</strong>: 6, 12 or 24 (Free: 6).
@@ -1544,6 +1580,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   stays readable. Where the accent color would be hard to read on your
   background, the widget uses your text color instead.</p>
   <p>Enter the color as a hex code in the <code>#RRGGBB</code> format, for example <code>#7F77DD</code>.</p>
+  <h4 id="s4-2a">4.2a Look (Starter)</h4>
+  <p>Two looks, set in <strong>Look</strong> on the app's home page:
+  - <strong>Classic</strong> (default, and always on the Free plan): cards with frames;
+    discount terms and collections are shown on the card, with a separate
+    Copy button next to the code.
+  - <strong>Clean</strong>: lighter, without frames. Promotions sit on a light background
+    in your accent color, with the code and "Use code" first. Tapping the code
+    copies it (the copy icon turns into a check and "Copied"). Terms show in
+    one line; "more" opens all terms and the collections the discount is for.</p>
+  <p>Both looks use the same content, accent color, icons and settings.</p>
   <h4 id="s4-3">4.3 Icon style (Starter)</h4>
   <p>Starter only: Flat, 3D or Emoticon. The Free plan uses Emoticon.</p>
   <h4 id="s4-3a">4.3a Product and blog images (Starter)</h4>
@@ -1801,9 +1847,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <h4 id="s9-1">9.1 What the app reads and stores</h4>
   <p>Store Feed reads your products, blog articles, discounts and discount
   rollouts, and which sections of your theme carry the widget. If you allow
-  market discounts (<a href="#s3-3-6">3.3.6</a>), it also reads your markets and their countries
-  and saves on each market the list of market discounts the widget may show
-  there. It requests no
+  markets (<a href="#s3-3-6">3.3.6</a>), it also reads your markets, their countries and which of
+  the products in the widget each market sells, and saves on each market the
+  list of market discounts the widget may show there and of products it
+  leaves out there. It requests no
   customer permissions and stores no personal data about your shoppers. It
   stores your store's address, the access Shopify gives the app, your widget
   settings, the current feed, daily totals of views and clicks per device
@@ -1887,7 +1934,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <li>It does not run A/B tests and does not pick different entries for
     different shoppers. Every shopper sees the same entries, chosen the same
     way. What can differ for one shopper: a discount for specific markets
-    shows only in those markets (<a href="#s3-3-6">3.3.6</a>), an entry is skipped when they are
+    shows only in those markets and a product not sold in their market is
+    left out (<a href="#s3-3-6">3.3.6</a>), an entry is skipped when they are
     already on its page (<a href="#s3-5">3.5</a>), a promotion they already have in their cart
     moves to the end of the list (<a href="#s3-4">3.4</a>), and the notes about their own cart and
     the <strong>Viewing</strong> mark (<a href="#s3-5">3.5</a>).</li>
@@ -1898,9 +1946,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     (<a href="#s4-3b">4.3b</a>). Names and titles are shown in your store's default language, also
     when you translated them with Translate &amp; Adapt, and the widget title is
     one text for all languages.</li>
-  <li>It does not adjust the list to B2B catalogs, and apart from discounts for
-    specific markets (shown only in their markets once you allow it, <a href="#s3-3-6">3.3.6</a>),
-    shoppers in every market see the same entries. Amounts on promotion cards
+  <li>It does not adjust the list to B2B catalogs, and apart from discounts and
+    products for specific markets (once you allow markets, <a href="#s3-3-6">3.3.6</a>), shoppers
+    in every market see the same entries. Amounts on promotion cards
     are converted to the shopper's currency (<a href="#s3-3-2">3.3.2</a>).</li>
   <li>It does not work on headless storefronts (Hydrogen or your own
     front end): the widget is a block for Online Store themes.</li>
@@ -2032,8 +2080,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     promotion at a time, the newest (<a href="#s3-3-5">3.3.5</a>): <strong>Next in widget</strong> marks the one
     that takes its place when it ends, and hiding the newest one moves the
     next one up.</li>
-  <li><strong>Allow market discounts</strong>: shown when you have discounts limited to some
-    markets and haven't allowed them yet (<a href="#s3-3-6">3.3.6</a>).</li>
+  <li><strong>Allow markets</strong>: shown when you have discounts limited to some markets
+    or sell to more than one country, and haven't allowed markets yet (<a href="#s3-3-6">3.3.6</a>).</li>
   </ul>
   <p class="toc__note"><a href="#doctoc-h">Back to documentation contents</a></p>
 
@@ -2070,6 +2118,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="#q8">Does Store Feed work with Shopify discount rollouts?</a></li>
           <li><a href="#q16">What happens if I uninstall the app?</a></li>
           <li><a href="#q17">I run a large store. Will it keep up?</a></li>
+          <li><a href="#q26">Does the Free plan show promotions?</a></li>
           <li><a href="#q18">I have few new products. Is it still worth it?</a></li>
           <li><a href="#q9">How are views and clicks counted?</a></li>
           <li><a href="#q10">My statistics stopped updating</a></li>
@@ -2130,7 +2179,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
   <div class="faq">
     <h3 id="q20">Does it work with Shopify Markets, B2B or a headless storefront?</h3>
-    <p>Markets: every shopper sees the same entries, with one exception - a discount limited to some markets appears only to shoppers in those markets, on both plans. You turn that on once with <strong>Allow market discounts</strong> on the <strong>Discounts</strong> page, and Shopify asks you to let Store Feed read your markets and save on each market which discounts may show there. Without it, market discounts stay out of the widget as before. A market defined by something other than countries, for example B2B company locations, gets no market discounts (<a href="#s3-3-6">3.3.6</a>). B2B: the widget does not adjust the list to a B2B catalog. Amounts on promotion cards are converted to the shopper's currency with Shopify's exchange rate, with the currency code added, for example "20.94 CAD off". Translations: names and titles appear in your store's default language, also when you have translated them with Translate &amp; Adapt, and the widget title is one text for all languages. Right-to-left languages (Arabic, Hebrew, Persian, Urdu) are not tested. Headless storefronts (Hydrogen or your own front end): no, the widget is a block for Online Store themes (<a href="#s10">10</a>, <a href="#s3-3-2">3.3.2</a>, <a href="#s11-4">11.4</a>).</p>
+    <p>Markets: every shopper sees the same entries, with two exceptions, and both need one click on <strong>Allow markets</strong> on the app's <strong>Discounts</strong> page. First, a discount limited to some markets appears only to shoppers in those markets, on both plans. Second, a product you do not sell in a market is left out of the widget for shoppers there; its name stays in a promotion's conditions, without a link. Shopify lets a discount target markets, not single countries: to give a discount only to Poland inside a Europe market, add a market for Poland in Shopify, which can sit inside Europe, and pick it in the discount. A market discount shows in a market only when every country of that market is covered, so a discount for Poland alone does not show across a whole Europe market. Shopify asks for three optional permissions at that click, and without them market discounts stay out of the widget and every market sees the same products. A market defined by something other than countries, for example B2B company locations, gets no market discounts (<a href="#s3-3-6">3.3.6</a>). B2B: the widget does not adjust the list to a B2B catalog. Amounts on promotion cards are converted to the shopper's currency with Shopify's exchange rate, with the currency code added, for example "20.94 CAD off"; percentages stay as they are, and the widget never shows product prices. Translations: names and titles appear in your store's default language, also when you have translated them with Translate &amp; Adapt, and the widget title is one text for all languages. Right-to-left languages (Arabic, Hebrew, Persian, Urdu) are not tested. Headless storefronts (Hydrogen or your own front end): no, the widget is a block for Online Store themes (<a href="#s10">10</a>, <a href="#s3-3-2">3.3.2</a>, <a href="#s11-4">11.4</a>).</p>
   </div>
   <div class="faq">
     <h3 id="q21">What happens when I switch themes?</h3>
@@ -2175,6 +2224,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="faq">
     <h3 id="q17">I run a large store. Will it keep up?</h3>
     <p>Yes. The widget is part of your store's pages and Shopify serves it with them, so our servers are not involved in showing it and heavy traffic does not slow it down. The size of your catalog does not matter either: each update reads only the newest products from the time window, the newest posts and your active discounts (<a href="#s11-1">11.1</a>).</p>
+  </div>
+  <div class="faq">
+    <h3 id="q26">Does the Free plan show promotions?</h3>
+    <p>Yes, one at a time: the newest one, next to your new products. When it ends, the next newest takes its place on its own. To show a different one, hide the newer one on the <strong>Discounts</strong> page. A discount limited to some markets does not take that place away from everyone else: shoppers in its market see the newest promotion available to them, and shoppers elsewhere see the newest promotion for everyone. Starter shows all your promotions, up to the number of entries, and lets you pick which codes appear (<a href="#s3-3-5">3.3.5</a>, <a href="#s3-3-6">3.3.6</a>).</p>
   </div>
   <div class="faq">
     <h3 id="q18">I have few new products. Is it still worth it?</h3>
@@ -2226,7 +2279,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <li>At least one of its products can still be bought (<a href="#s3-3-1">3.3.1</a>).</li>
   <li>If a Shopify Rollout gives it to only part of your traffic, it waits until
      the rollout reaches everyone (<a href="#s3-8">3.8</a>).</li>
-  <li>If it is limited to some markets, allow market discounts on the
+  <li>If it is limited to some markets, click <strong>Allow markets</strong> on the
      <strong>Discounts</strong> page (<a href="#s3-3-6">3.3.6</a>). Shoppers outside its markets don't see it.</li>
   <li>Click <strong>Refresh now</strong> (<a href="#s6-2">6.2</a>).</li>
   </ol>
@@ -2292,7 +2345,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <h2 class="sep-top" id="changelog-h">What changed, and when</h2>
   <p class="sub">Store Feed went live in the Shopify App Store on 7 December 2026. This section lists every released version, newest first, so you can see what changed before anything changes on your store.</p>
 
-  <h3 class="shots__h shots__h--first">1.2.0 - 18 December 2026</h3>
+  <h3 class="shots__h shots__h--first">1.3.0 - 2 January 2027</h3>
+  <ul>
+    <li>Starter: a new setting, Look. Choose Classic, the look you know, or Clean: lighter, without frames, with the discount code and Use code first. In Clean, tapping the code copies it, and "more" opens the discount terms and collections.</li>
+    <li>Markets: a product you do not sell in a market is left out of the widget for shoppers there. To turn it on, click Allow markets on the Discounts page; Shopify asks for one more permission, which products each market sells.</li>
+    <li>Free: a discount for specific markets no longer takes the promotion away from shoppers in other markets. They see your newest promotion for everyone, and shoppers in the discount's market see the newest promotion available to them.</li>
+  </ul>
+
+  <h3 class="shots__h">1.2.0 - 18 December 2026</h3>
   <ul>
     <li>The help chat is now called AI chat and opens from the app menu on the left.</li>
     <li>Discounts page: a warning for codes with no end date and no usage limit and for codes created by another app, and the usage limit of each code.</li>
